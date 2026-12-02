@@ -1,160 +1,330 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ArrowRight, ChevronDown, Menu, X, Search, Share2, DollarSign, PenTool, Layout, MailCheck, Award } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronRight, Menu, X } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 
-export default function Navbar({ onOpenAudit }) {
+export default function Navbar({ onNavigate, currentPath, onOpenContact }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const dropdownRef = useRef(null);
+  const [openDropdown, setOpenDropdown] = useState(null); // 'dm' | 'wl' | null
+  const [activeDmCat, setActiveDmCat] = useState('nextgen');
+  const [activeWlCat, setActiveWlCat] = useState('wl-seo');
+  const [mobileSubmenu, setMobileSubmenu] = useState(null); // 'dm' | 'wl' | null
+  const navRef = useRef(null);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setServicesOpen(false);
+      if (navRef.current && !navRef.current.contains(e.target)) {
+        setOpenDropdown(null);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const servicesList = [
-    { title: "SEO (Search Engine Optimization)", desc: "Keyword research, technical SEO & organic traffic", href: "#services", icon: Search, tag: "CORE" },
-    { title: "Social Media Marketing (SMM)", desc: "Reels, calendars & organic Instagram growth", href: "#services", icon: Share2, tag: "BRAND" },
-    { title: "PPC – Paid Advertising", desc: "Google Search Ads & Meta Ads (4.8x ROAS)", href: "#services", icon: DollarSign, tag: "ADS" },
-    { title: "Content Marketing", desc: "Blogs, website copywriting & SEO strategy", href: "#services", icon: PenTool, tag: "GROWTH" },
-    { title: "Web Design & Development", desc: "WordPress, custom & eCommerce (<0.5s CWV)", href: "#services", icon: Layout, tag: "WEB" },
-    { title: "Email Marketing", desc: "Automation, newsletters & drip sequences", href: "#services", icon: MailCheck, tag: "FLOW" },
-    { title: "Branding and Identity", desc: "Logos, brand voice & social visual identity", href: "#services", icon: Award, tag: "ID" },
+  const handleLinkClick = (e, to) => {
+    e.preventDefault();
+    setOpenDropdown(null);
+    setMobileMenuOpen(false);
+    if (onNavigate) {
+      onNavigate(to);
+    } else {
+      window.location.href = to;
+    }
+  };
+
+  const handleContactAction = (e) => {
+    e.preventDefault();
+    setOpenDropdown(null);
+    setMobileMenuOpen(false);
+    if (currentPath === '/' || !onOpenContact) {
+      onNavigate('/#audit-form');
+    } else {
+      onOpenContact();
+    }
+  };
+
+  const digitalMarketingCategories = [
+    {
+      id: 'nextgen',
+      label: 'Next-Gen SEO',
+      href: '/next-gen-seo',
+      items: [
+        { label: 'AI SEO Services', href: '/next-gen-seo#ai-seo-services' },
+        { label: 'AEO (Answer Engine Optimization)', href: '/next-gen-seo#aeo' },
+        { label: 'GEO (Generative Engine Optimization)', href: '/next-gen-seo#geo' },
+      ],
+    },
+    {
+      id: 'organic',
+      label: 'Organic Search',
+      href: '/organic-search',
+      items: [
+        { label: 'Best SEO Company', href: '/organic-search#best-seo-company' },
+        { label: 'SEO Services', href: '/organic-search#seo-services' },
+        { label: 'Local SEO Services', href: '/organic-search#local-seo-services' },
+        { label: 'Ecommerce SEO', href: '/organic-search#ecommerce-seo' },
+        { label: 'Amazon SEO', href: '/organic-search#amazon-seo' },
+        { label: 'SEO For Small Business', href: '/organic-search#seo-for-small-business' },
+        { label: 'Google Map Marketing', href: '/organic-search#google-map-marketing' },
+        { label: 'Website Optimization', href: '/organic-search#website-optimization' },
+      ],
+    },
+    {
+      id: 'industries',
+      label: 'SEO By Industries',
+      href: '/seo-by-industries',
+      items: [
+        { label: 'Real Estate SEO', href: '/seo-by-industries#real-estate-seo' },
+        { label: 'Health Care SEO', href: '/seo-by-industries#health-care-seo' },
+        { label: 'Dental SEO', href: '/seo-by-industries#dental-seo' },
+        { label: 'B2B SEO', href: '/seo-by-industries#b2b-seo' },
+        { label: 'Automotive SEO', href: '/seo-by-industries#automotive-seo' },
+        { label: 'Law Firm SEO', href: '/seo-by-industries#law-firm-seo' },
+      ],
+    },
+    {
+      id: 'paid',
+      label: 'Paid Marketing',
+      href: '/paid-marketing',
+      items: [
+        { label: 'Google Ads', href: '/paid-marketing#google-ads' },
+        { label: 'Meta Ads', href: '/paid-marketing#meta-ads' },
+      ],
+    },
+    {
+      id: 'social',
+      label: 'Social Media',
+      href: '/social-media',
+      items: [
+        { label: 'Social Media Marketing', href: '/social-media#social-media-marketing' },
+      ],
+    },
+    {
+      id: 'content',
+      label: 'Content Marketing',
+      href: '/content-marketing',
+      items: [
+        { label: 'Content Strategy & Copywriting', href: '/content-marketing#content-strategy' },
+        { label: 'Link Building', href: '/content-marketing#link-building' },
+        { label: 'Guest Posting', href: '/content-marketing#guest-posting' },
+      ],
+    },
   ];
+
+  const whiteLabelCategories = [
+    {
+      id: 'wl-seo',
+      label: 'White Label SEO',
+      href: '/white-label-seo',
+      items: [
+        { label: 'White Label SEO', href: '/white-label-seo#white-label-seo' },
+        { label: 'SEO Reseller', href: '/white-label-seo#seo-reseller' },
+        { label: 'Outsource SEO', href: '/white-label-seo#outsource-seo' },
+      ],
+    },
+    {
+      id: 'wl-paid-social',
+      label: 'White Label PPC & SMO',
+      href: '/white-label-ppc-smo',
+      items: [
+        { label: 'White Label PPC', href: '/white-label-ppc-smo#white-label-ppc' },
+        { label: 'White Label SMO', href: '/white-label-ppc-smo#white-label-smo' },
+      ],
+    },
+  ];
+
+  const isDmScreenActive = digitalMarketingCategories.some((c) => c.href === currentPath);
+  const isWlScreenActive = whiteLabelCategories.some((c) => c.href === currentPath);
+
+  const renderCategoryFlyout = (categories, activeCatId, setActiveCatId) => {
+    const activeCat = categories.find((c) => c.id === activeCatId) || categories[0];
+    return (
+      <div className="absolute top-full left-0 pt-1 z-50">
+        <div
+          className="flex rounded-[16px] bg-white border border-[rgba(18,18,18,0.12)] overflow-hidden"
+          style={{ boxShadow: '0 24px 48px -24px rgba(18,18,18,0.28)' }}
+        >
+          <div className="w-[225px] p-2 border-r border-[rgba(18,18,18,0.08)] bg-white space-y-0.5">
+            {categories.map((cat) => {
+              const isActive = activeCat.id === cat.id;
+              const isCurrentRoute = currentPath === cat.href;
+              return (
+                <a
+                  key={cat.id}
+                  href={cat.href}
+                  onMouseEnter={() => setActiveCatId(cat.id)}
+                  onClick={(e) => handleLinkClick(e, cat.href)}
+                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-[10px] font-sans text-[13.5px] font-semibold transition-colors text-decoration-none ${
+                    isCurrentRoute
+                      ? 'bg-[#121212] text-[#D4FF00]'
+                      : isActive
+                      ? 'bg-[#F0EFEA] text-[#121212]'
+                      : 'text-[#3A3A36] hover:bg-[#F8F8F6] hover:text-[#121212]'
+                  }`}
+                >
+                  <span>{cat.label}</span>
+                  <ChevronRight
+                    className={`w-3.5 h-3.5 ${
+                      isCurrentRoute
+                        ? 'text-[#D4FF00]'
+                        : isActive
+                        ? 'text-[#121212]'
+                        : 'text-[#6F6F68]'
+                    }`}
+                  />
+                </a>
+              );
+            })}
+          </div>
+
+          <div className="w-[275px] p-3 bg-[#F8F8F6] flex flex-col justify-between">
+            <div>
+              <div className="px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#6F6F68]">
+                {activeCat.label}
+              </div>
+              <div className="space-y-0.5 mt-1">
+                {activeCat.items.map((sub, sIdx) => (
+                  <a
+                    key={sIdx}
+                    href={sub.href}
+                    onClick={(e) => handleLinkClick(e, sub.href)}
+                    className="flex items-center justify-between px-2.5 py-2 rounded-[8px] font-sans text-[13px] font-medium text-[#3A3A36] hover:bg-white hover:text-[#121212] transition-colors text-decoration-none group"
+                  >
+                    <span className="truncate">{sub.label}</span>
+                    <ArrowRight className="w-3 h-3 text-[#66665F] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <a
+              href={activeCat.href}
+              onClick={(e) => handleLinkClick(e, activeCat.href)}
+              className="mt-3 mx-2 px-3 py-2 rounded-[10px] bg-[#121212] text-[#D4FF00] font-mono text-[11px] font-semibold text-center text-decoration-none hover:bg-black transition-colors"
+            >
+              Explore {activeCat.label} →
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const linkClass =
+    "relative font-sans text-[13.5px] font-medium text-[#3A3A36] hover:text-[#121212] py-1.5 transition-colors text-decoration-none whitespace-nowrap after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[1px] after:bg-[#121212] after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-300";
 
   return (
     <header className="sticky top-0 z-50 border-b border-[rgba(18,18,18,0.07)] bg-[#F8F8F6]/85 backdrop-blur-md">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 h-[68px] flex items-center justify-between gap-4 relative">
-        {/* Kudexa-style Brand Lockup */}
-        <a href="#" className="flex items-center gap-2.5 text-decoration-none shrink-0 group">
-          <span className="relative w-7 h-7 rounded-[7px] bg-[#121212] flex items-center justify-center p-1">
-            <img
-              src="/assets/images/logo2.png"
-              alt="DigitoMedia"
-              className="w-full h-full object-contain brightness-0 invert"
-              onError={(e) => {
-                e.target.style.display = 'none';
-              }}
-            />
-            <span
-              className="absolute -right-[2px] -bottom-[2px] w-[7px] h-[7px] rounded-[2px] bg-[#D4FF00]"
-              style={{ boxShadow: '0 0 0 2px #F8F8F6' }}
-            />
-          </span>
-          <span className="flex items-center gap-2.5">
-            <span className="font-serif text-[22px] font-normal tracking-[-0.02em] text-[#121212] leading-none">
-              DigitoMedia
-            </span>
-            <span className="hidden sm:inline-block font-mono text-[10px] font-normal tracking-[0.08em] uppercase text-[#6F6F68] border-l border-[rgba(18,18,18,0.12)] pl-2.5 leading-none">
-              AI GROWTH AGENCY
-            </span>
-          </span>
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-4 relative">
+        {/* Brand Logo -> Home */}
+        <a
+          href="/"
+          onClick={(e) => handleLinkClick(e, '/')}
+          className="flex items-center text-decoration-none shrink-0"
+        >
+          <BrandLogo />
         </a>
 
         {/* Center Clean Navigation */}
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav ref={navRef} className="hidden lg:flex items-center gap-4 xl:gap-6">
+          {/* 0. Home */}
           <a
-            href="#about"
-            className="relative font-sans text-[14px] font-medium text-[#3A3A36] hover:text-[#121212] py-1.5 transition-colors text-decoration-none after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[1px] after:bg-[#121212] after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-300"
+            href="/"
+            onClick={(e) => handleLinkClick(e, '/')}
+            className={`${linkClass} ${currentPath === '/' ? 'text-[#121212] font-semibold' : ''}`}
           >
-            Philosophy
+            Home
           </a>
 
-          <a
-            href="#case-studies"
-            className="relative inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[#3A3A36] hover:text-[#121212] py-1.5 transition-colors text-decoration-none after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[1px] after:bg-[#121212] after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-300"
+          {/* 1. Digital Marketing Dropdown */}
+          <div
+            className="relative py-2"
+            onMouseEnter={() => setOpenDropdown('dm')}
+            onMouseLeave={() => setOpenDropdown(null)}
           >
-            <i className="klk-live" aria-hidden="true" />
-            <span>Results &amp; Cases</span>
-          </a>
-
-          {/* Dropdown Menu */}
-          <div className="relative" ref={dropdownRef}>
             <button
               type="button"
-              onClick={() => setServicesOpen(!servicesOpen)}
-              className="inline-flex items-center gap-1 font-sans text-[14px] font-medium text-[#3A3A36] hover:text-[#121212] py-1.5 bg-transparent border-0 cursor-pointer transition-colors"
+              onClick={() => setOpenDropdown(openDropdown === 'dm' ? null : 'dm')}
+              className={`inline-flex items-center gap-1 font-sans text-[13.5px] font-medium py-1.5 bg-transparent border-0 cursor-pointer transition-colors whitespace-nowrap ${
+                openDropdown === 'dm' || isDmScreenActive
+                  ? 'text-[#121212] font-semibold'
+                  : 'text-[#3A3A36] hover:text-[#121212]'
+              }`}
             >
-              <span>Services</span>
-              <ChevronDown className={`w-3.5 h-3.5 text-[#66665F] transition-transform duration-200 ${servicesOpen ? 'rotate-180 text-[#121212]' : ''}`} />
+              <span>Digital Marketing</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 text-[#66665F] transition-transform duration-200 ${
+                  openDropdown === 'dm' ? 'rotate-180 text-[#121212]' : ''
+                }`}
+              />
             </button>
 
-            {servicesOpen && (
-              <div
-                className="absolute top-full -left-24 mt-2 w-[390px] p-2 rounded-[18px] bg-white border border-[rgba(18,18,18,0.12)] z-50"
-                style={{ boxShadow: '0 24px 48px -24px rgba(18,18,18,0.28)' }}
-              >
-                <div className="space-y-0.5">
-                  {servicesList.map((svc, i) => {
-                    const IconComp = svc.icon;
-                    return (
-                      <a
-                        key={i}
-                        href={svc.href}
-                        onClick={() => setServicesOpen(false)}
-                        className="grid grid-cols-[40px_minmax(0,1fr)_16px] items-center gap-3.5 p-2.5 rounded-[12px] hover:bg-[#F0EFEA] transition-colors group text-decoration-none"
-                      >
-                        <span className="w-10 h-10 rounded-[11px] bg-[#F0EFEA] border border-[rgba(18,18,18,0.07)] group-hover:bg-white group-hover:border-[rgba(18,18,18,0.12)] grid place-items-center text-[#121212] transition-colors">
-                          <IconComp className="w-4 h-4" />
-                        </span>
-                        <span className="min-w-0">
-                          <span className="flex items-center gap-2 font-sans text-[14px] font-semibold text-[#121212]">
-                            <span className="truncate">{svc.title}</span>
-                            <em className="not-italic px-1.5 py-0.5 rounded-[5px] bg-[#D4FF00] text-[#121212] font-mono text-[10px] font-medium uppercase tracking-[0.06em] shrink-0">
-                              {svc.tag}
-                            </em>
-                          </span>
-                          <small className="block text-[12.5px] text-[#66665F] truncate mt-0.5">
-                            {svc.desc}
-                          </small>
-                        </span>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#66665F] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-[#121212] transition-all" />
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
+            {openDropdown === 'dm' &&
+              renderCategoryFlyout(digitalMarketingCategories, activeDmCat, setActiveDmCat)}
           </div>
 
+          {/* 2. Design & Development */}
           <a
-            href="#calculator"
-            className="relative font-sans text-[14px] font-medium text-[#3A3A36] hover:text-[#121212] py-1.5 transition-colors text-decoration-none after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[1px] after:bg-[#121212] after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-300"
+            href="/#svc-webdev"
+            onClick={(e) => handleLinkClick(e, '/#svc-webdev')}
+            className={linkClass}
           >
-            ROI Simulator
+            Design &amp; Development
           </a>
 
-          <a
-            href="#tech-suite"
-            className="relative font-sans text-[14px] font-medium text-[#3A3A36] hover:text-[#121212] py-1.5 transition-colors text-decoration-none after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[1px] after:bg-[#121212] after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-300"
+          {/* 3. White Label Dropdown */}
+          <div
+            className="relative py-2"
+            onMouseEnter={() => setOpenDropdown('wl')}
+            onMouseLeave={() => setOpenDropdown(null)}
           >
-            AI Engine
+            <button
+              type="button"
+              onClick={() => setOpenDropdown(openDropdown === 'wl' ? null : 'wl')}
+              className={`inline-flex items-center gap-1 font-sans text-[13.5px] font-medium py-1.5 bg-transparent border-0 cursor-pointer transition-colors whitespace-nowrap ${
+                openDropdown === 'wl' || isWlScreenActive
+                  ? 'text-[#121212] font-semibold'
+                  : 'text-[#3A3A36] hover:text-[#121212]'
+              }`}
+            >
+              <span>White Label</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 text-[#66665F] transition-transform duration-200 ${
+                  openDropdown === 'wl' ? 'rotate-180 text-[#121212]' : ''
+                }`}
+              />
+            </button>
+
+            {openDropdown === 'wl' &&
+              renderCategoryFlyout(whiteLabelCategories, activeWlCat, setActiveWlCat)}
+          </div>
+
+          {/* 4. Packages */}
+          <a
+            href="/#calculator"
+            onClick={(e) => handleLinkClick(e, '/#calculator')}
+            className={linkClass}
+          >
+            Packages
           </a>
 
+          {/* 5. Training & Internship */}
           <a
-            href="#faq"
-            className="relative font-sans text-[14px] font-medium text-[#3A3A36] hover:text-[#121212] py-1.5 transition-colors text-decoration-none after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[1px] after:bg-[#121212] after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-300"
+            href="/#audit-form"
+            onClick={handleContactAction}
+            className={linkClass}
           >
-            FAQ
+            Training &amp; Internship
           </a>
         </nav>
 
-        {/* Right Action Area */}
+        {/* Right Action Area -> Contact Us Pill Button */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenAudit}
-            className="hidden sm:inline-block font-sans text-[14px] font-medium text-[#3A3A36] hover:text-[#121212] bg-transparent border-0 cursor-pointer px-2 py-1 transition-colors"
+          <a
+            href="/#audit-form"
+            onClick={handleContactAction}
+            className="kx-btn-sm"
           >
-            Free Audit
-          </button>
-
-          <a href="#audit-form" className="kx-btn-sm">
-            <span>Book a Call</span>
+            <span>Contact Us</span>
             <span className="kx-ar-sm" aria-hidden="true">
               <ArrowRight className="w-3.5 h-3.5" />
             </span>
@@ -173,39 +343,95 @@ export default function Navbar({ onOpenAudit }) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#F8F8F6] border-b border-[rgba(18,18,18,0.12)] px-5 py-6 space-y-3">
-          <a onClick={() => setMobileMenuOpen(false)} href="#services" className="block py-2 text-[15px] font-medium text-[#121212] border-b border-[rgba(18,18,18,0.07)] text-decoration-none">
-            Digital Marketing Services (7)
+        <div className="lg:hidden bg-[#F8F8F6] border-b border-[rgba(18,18,18,0.12)] px-5 py-6 space-y-2 max-h-[82vh] overflow-y-auto">
+          <a
+            href="/"
+            onClick={(e) => handleLinkClick(e, '/')}
+            className="block py-2 text-[15px] font-medium text-[#121212] border-b border-[rgba(18,18,18,0.07)] text-decoration-none"
+          >
+            Home
           </a>
-          <a onClick={() => setMobileMenuOpen(false)} href="#about" className="block py-2 text-[15px] font-medium text-[#121212] border-b border-[rgba(18,18,18,0.07)] text-decoration-none">
-            Our Philosophy &amp; Team
-          </a>
-          <a onClick={() => setMobileMenuOpen(false)} href="#case-studies" className="block py-2 text-[15px] font-medium text-[#121212] border-b border-[rgba(18,18,18,0.07)] text-decoration-none">
-            Before vs After Results
-          </a>
-          <a onClick={() => setMobileMenuOpen(false)} href="#calculator" className="block py-2 text-[15px] font-medium text-[#121212] border-b border-[rgba(18,18,18,0.07)] text-decoration-none">
-            ROI Growth Simulator
-          </a>
-          <a onClick={() => setMobileMenuOpen(false)} href="#tech-suite" className="block py-2 text-[15px] font-medium text-[#121212] border-b border-[rgba(18,18,18,0.07)] text-decoration-none">
-            DIGITO AI Engine &amp; GEO
-          </a>
-          <a onClick={() => setMobileMenuOpen(false)} href="#faq" className="block py-2 text-[15px] font-medium text-[#121212] border-b border-[rgba(18,18,18,0.07)] text-decoration-none">
-            Questions &amp; Answers
-          </a>
-          <div className="pt-3 flex flex-col gap-2.5">
+
+          <div className="border-b border-[rgba(18,18,18,0.07)] pb-2">
             <button
               type="button"
-              onClick={() => { setMobileMenuOpen(false); onOpenAudit(); }}
-              className="kx-btn-outline w-full justify-center"
+              onClick={() => setMobileSubmenu(mobileSubmenu === 'dm' ? null : 'dm')}
+              className="w-full py-2 flex items-center justify-between text-[15px] font-medium text-[#121212] bg-transparent border-0 cursor-pointer"
             >
-              Get Free Website Audit
+              <span>Digital Marketing</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${mobileSubmenu === 'dm' ? 'rotate-180' : ''}`} />
             </button>
+            {mobileSubmenu === 'dm' && (
+              <div className="pl-3 pt-1 pb-2 space-y-1.5">
+                {digitalMarketingCategories.map((cat) => (
+                  <a
+                    key={cat.id}
+                    href={cat.href}
+                    onClick={(e) => handleLinkClick(e, cat.href)}
+                    className="block py-1 text-[13.5px] font-medium text-[#3A3A36] text-decoration-none"
+                  >
+                    {cat.label} →
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <a
+            href="/#svc-webdev"
+            onClick={(e) => handleLinkClick(e, '/#svc-webdev')}
+            className="block py-2 text-[15px] font-medium text-[#121212] border-b border-[rgba(18,18,18,0.07)] text-decoration-none"
+          >
+            Design &amp; Development
+          </a>
+
+          <div className="border-b border-[rgba(18,18,18,0.07)] pb-2">
+            <button
+              type="button"
+              onClick={() => setMobileSubmenu(mobileSubmenu === 'wl' ? null : 'wl')}
+              className="w-full py-2 flex items-center justify-between text-[15px] font-medium text-[#121212] bg-transparent border-0 cursor-pointer"
+            >
+              <span>White Label</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${mobileSubmenu === 'wl' ? 'rotate-180' : ''}`} />
+            </button>
+            {mobileSubmenu === 'wl' && (
+              <div className="pl-3 pt-1 pb-2 space-y-1.5">
+                {whiteLabelCategories.map((cat) => (
+                  <a
+                    key={cat.id}
+                    href={cat.href}
+                    onClick={(e) => handleLinkClick(e, cat.href)}
+                    className="block py-1 text-[13.5px] font-medium text-[#3A3A36] text-decoration-none"
+                  >
+                    {cat.label} →
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <a
+            href="/#calculator"
+            onClick={(e) => handleLinkClick(e, '/#calculator')}
+            className="block py-2 text-[15px] font-medium text-[#121212] border-b border-[rgba(18,18,18,0.07)] text-decoration-none"
+          >
+            Packages
+          </a>
+          <a
+            href="/#audit-form"
+            onClick={handleContactAction}
+            className="block py-2 text-[15px] font-medium text-[#121212] border-b border-[rgba(18,18,18,0.07)] text-decoration-none"
+          >
+            Training &amp; Internship
+          </a>
+
+          <div className="pt-3">
             <a
-              onClick={() => setMobileMenuOpen(false)}
-              href="#audit-form"
+              href="/#audit-form"
+              onClick={handleContactAction}
               className="kx-btn w-full justify-between"
             >
-              <span>Book Free Consultation</span>
+              <span>Contact Us</span>
               <span className="kx-ar"><ArrowRight className="w-4 h-4" /></span>
             </a>
           </div>

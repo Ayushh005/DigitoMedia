@@ -41,6 +41,20 @@
       "objectives": "",
       "newsletterOptIn": false,
       "createdAt": "2026-12-01T12:10:26.076Z"
+    },
+    {
+      "id": 1796188284677,
+      "firstName": "Ayush",
+      "lastName": "Sarraf",
+      "email": "ayushkumar@bluparrot.in",
+      "phone": "+91 77070 29522",
+      "companyName": "",
+      "websiteUrl": "https://digitomedia.in",
+      "service": "geo",
+      "budget": "3k-5k",
+      "objectives": "",
+      "newsletterOptIn": true,
+      "createdAt": "2026-12-02T05:11:24.677Z"
     }
   ],
   "subscribers": [

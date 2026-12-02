@@ -4,23 +4,23 @@ export default function AiProcessPipeline() {
   const steps = [
     {
       num: '1',
-      title: 'Market Analysis & Competitor Intel',
-      sub: 'Opportunity mapping across search volume, gaps, and competitor ad spend.',
+      title: 'Understand Your Market',
+      sub: 'We study your website, competitors, and what your ideal customers search for.',
     },
     {
       num: '2',
-      title: 'Predictive Modeling & Strategy',
-      sub: 'ROI forecasting and custom keyword, content, and paid funnel architecture.',
+      title: 'Build a Custom Strategy',
+      sub: 'We map out the right mix of keywords, ad campaigns, and pages to fit your goals.',
     },
     {
       num: '3',
-      title: 'Campaign Automation & Sync',
-      sub: 'Real-time optimization across Google Search, Meta Ads, and GEO schemas.',
+      title: 'Launch & Optimize Daily',
+      sub: 'Our team runs your SEO, Google Ads, and social content and improves results every week.',
     },
     {
       num: '4',
-      title: 'Performance Analytics & ROI',
-      sub: 'Transparent 24/7 dashboards tracking MQLs, CAC reduction, and adaptive growth.',
+      title: 'Clear Progress & ROI',
+      sub: 'Track your website visitors, leads, and return on ad spend with straightforward monthly reports.',
     },
   ];
 
@@ -29,10 +29,10 @@ export default function AiProcessPipeline() {
       <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="text-center mb-12 space-y-2">
           <span className="font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#66665F] block">
-            HOW THE SYSTEM WORKS
+            HOW WE WORK
           </span>
           <h2 className="font-serif font-normal text-[clamp(30px,3.6vw,44px)] leading-[1.1] tracking-[-0.02em] text-[#121212] m-0">
-            Four steps to <em className="kx-grad-text">predictable growth</em>
+            Four simple steps to <em className="kx-grad-text">steady growth</em>
           </h2>
         </div>
 

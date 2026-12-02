@@ -22,21 +22,21 @@ export default function ServicesBento() {
       flip: false,
       titlePrefix: 'Rank higher on Google with ',
       titleHighlight: 'proven SEO strategies',
-      desc: 'DigitoMedia is an SEO company in India that helps businesses rank higher on Google with the help of proven SEO tools. We provide affordable SEO services for startups focused on qualified organic traffic.',
-      whyChoose: "We don't believe in one-size-fits-all SEO. Every business has different goals, audiences, and competition—so we build custom strategies for measurable growth.",
+      desc: 'DigitoMedia is an SEO company in India that helps businesses rank higher on Google with the help of proven SEO tools. At DigitoMedia, we provide affordable SEO services for startups focused on real organic growth.',
+      whyChoose: "We don't believe in one-size-fits-all SEO. Every business has different goals, audiences, and competition—so we create customized strategies focused on visibility, qualified traffic, and measurable growth.",
       image: '/assets/images/4.png',
       imageAlt: 'SEO Keyword Growth and Search Analytics Chart',
       tabs: ['Organic Growth', 'Technical SEO', 'Local SEO'],
       tabMetrics: [
-        { kpi: '20,400+ /mo', note: 'High-intent non-brand clicks within 90 days' },
-        { kpi: '100/100 Crawl', note: 'Schema markup, Core Web Vitals & index hygiene' },
-        { kpi: 'Top 3 Map Pack', note: 'Google Business Profile & local search authority' },
+        { kpi: '20,400+ /mo', note: 'Steady monthly organic clicks within 90 days' },
+        { kpi: '100/100 Crawl', note: 'Clean site structure, fast pages & healthy indexing' },
+        { kpi: 'Top 3 Map Pack', note: 'Google Business Profile & local search trust' },
       ],
       items: [
-        'Keyword research & high-intent commercial mapping',
-        'On-page SEO, technical SEO & crawl architecture',
-        'SEO content strategy, Local SEO & off-page authority',
-        'Continuous SEO analytics, rank tracking & reporting',
+        'Keyword research focused on what buyers actually search',
+        'On-page SEO, clean technical fixes & helpful content',
+        'Local SEO & trusted off-page backlinks',
+        'Clear monthly tracking so you see real progress',
       ],
     },
     {
@@ -46,21 +46,21 @@ export default function ServicesBento() {
       flip: true,
       titlePrefix: 'Generate qualified leads & sales via ',
       titleHighlight: 'Google & Meta Ads',
-      desc: 'We are a Google Ads agency that creates and manages paid ads to generate immediate traffic and sales through rigorous PPC campaign optimization and affordable management packages in India.',
-      whyChoose: 'We focus on reaching the exact high-intent buyer, lowering customer acquisition cost (CAC), and maximizing conversions across Search and Social.',
+      desc: 'We are a Google Ads agency that creates and manages paid ads to generate immediate traffic and sales—backed by affordable PPC management packages in India that focus on real enquiries.',
+      whyChoose: 'We focus on reaching the exact right audience, lowering your cost per lead, and turning ad clicks into meaningful sales.',
       image: '/assets/images/5.png',
       imageAlt: 'Google Search Ads and Meta Paid Advertising Performance',
-      tabs: ['Google Search Ads', 'Meta Ads', 'ROAS Bidding'],
+      tabs: ['Google Search Ads', 'Meta Ads', 'Smart Bidding'],
       tabMetrics: [
-        { kpi: '4.8x ROAS', note: 'High-intent search capture with negative keyword sculpting' },
-        { kpi: '-45% Lower CAC', note: 'Scroll-stopping ad creatives & precision retargeting' },
-        { kpi: '+120% Conversions', note: 'Continuous A/B landing page & bid optimization' },
+        { kpi: '4.8x ROAS', note: 'Show up at #1 when customers search for you' },
+        { kpi: '-45% Cost / Lead', note: 'Clear ad creatives and smart follow-up campaigns' },
+        { kpi: '+120% Conversions', note: 'Ongoing ad testing to keep improving returns' },
       ],
       items: [
-        'Google Search Ads, Shopping & display campaign engineering',
-        'Meta Ads (Facebook & Instagram full-funnel retargeting)',
+        'Google Search, Shopping & Display campaigns built to convert',
+        'Meta Ads across Facebook & Instagram to reach warm buyers',
         'Affordable PPC management packages in India & globally',
-        'Conversion tracking, A/B testing & ROI attribution',
+        'Simple conversion tracking showing real return on ad spend',
       ],
     },
     {
@@ -68,23 +68,23 @@ export default function ServicesBento() {
       key: 'webdev',
       tag: '03 · WEB DESIGN & DEVELOPMENT',
       flip: false,
-      titlePrefix: 'Responsive websites engineered to ',
-      titleHighlight: 'convert visitors into leads',
-      desc: 'We provide web design services that make businesses look authoritative and generate consistent enquiries—including custom website design, WordPress development, and SEO-friendly e-commerce stores.',
-      whyChoose: "We don't believe a website should simply look good; it should strengthen your brand, build instant credibility, and drive sales across every device.",
+      titlePrefix: 'Responsive websites built to ',
+      titleHighlight: 'turn visitors into leads',
+      desc: 'We provide web design services that make your business look trustworthy and bring consistent enquiries—including custom website design, WordPress development, and SEO-friendly online stores.',
+      whyChoose: "We don't believe a website should simply look good; it should have a clear purpose—building instant trust and creating opportunities for enquiries and sales.",
       image: '/assets/images/6.png',
       imageAlt: 'Custom Responsive Web Design and WordPress Development',
-      tabs: ['Custom Design', 'WordPress & E-Com', 'Sub-0.5s Speed'],
+      tabs: ['Custom Design', 'WordPress & E-Com', 'Fast Load Speed'],
       tabMetrics: [
-        { kpi: '+40% Leads', note: 'Conversion-focused UI architecture across mobile & desktop' },
-        { kpi: 'SEO-Friendly', note: 'Clean semantic structure built for WordPress & Shopify' },
-        { kpi: '<0.5s Load', note: 'Passes Google Core Web Vitals out of the box' },
+        { kpi: '+40% Leads', note: 'Clear layouts built for mobile and desktop visitors' },
+        { kpi: 'SEO-Friendly', note: 'Clean structure built on WordPress, React or Shopify' },
+        { kpi: '<0.5s Load', note: 'Fast loading speeds so visitors never bounce early' },
       ],
       items: [
-        'Custom responsive web design & corporate brand sites',
-        'WordPress website development & modular landing pages',
-        'High-converting e-commerce stores with SEO architecture',
-        'Mobile, tablet & desktop UX built for speed & enquiries',
+        'Custom responsive web design tailored to your brand',
+        'WordPress development & clean landing pages',
+        'SEO-friendly e-commerce stores built for smooth checkout',
+        'Seamless mobile, tablet & desktop experience',
       ],
     },
   ];
@@ -229,12 +229,8 @@ export default function ServicesBento() {
 
             const textColumn = (
               <div className="flex flex-col">
-                <span className="inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.06em] uppercase text-[#66665F]">
-                  <i
-                    className="w-2 h-2 rounded-full bg-[#D4FF00] inline-block"
-                    style={{ boxShadow: '0 0 0 1.5px #121212' }}
-                  />
-                  <span>{svc.tag}</span>
+                <span className="font-mono text-[12px] tracking-[0.06em] uppercase text-[#66665F]">
+                  {svc.tag}
                 </span>
 
                 <h3 className="font-serif font-normal text-[clamp(28px,3vw,40px)] leading-[1.12] tracking-[-0.02em] text-[#121212] mt-4 mb-0">

@@ -7,23 +7,23 @@ export default function AboutSection() {
   const pillars = [
     {
       num: '01',
-      title: 'Measurable Results & ROI Attribution',
-      desc: 'Every SEO, PPC, and social campaign is anchored to clear KPIs—tracking organic traffic velocity, MQLs, and blended ROAS with complete 24/7 transparency.',
+      title: 'Measurable Results & Honest Reporting',
+      desc: 'Every SEO, PPC, and social campaign is built around clear business goals—tracking real website traffic, enquiries, and return on spend without guesswork.',
       statLabel: 'AVG TRAFFIC GROWTH',
       statValue: '+240%',
     },
     {
       num: '02',
       title: 'Cost-Efficiency & Remarkable Flexibility',
-      desc: 'Affordable SEO and PPC management packages in India & globally—giving startups and scaling brands senior execution without bloated agency retainers.',
-      statLabel: 'CAC REDUCTION',
+      desc: 'Affordable SEO and Google Ads packages in India & globally—giving startups and growing brands experienced support that fits real budgets.',
+      statLabel: 'LOWER COST PER LEAD',
       statValue: '-45%',
     },
     {
       num: '03',
       title: 'Custom Strategy (Never One-Size-Fits-All)',
-      desc: 'Every business has distinct goals, audiences, and competition. We craft tailored search, content, and paid funnels calibrated strictly to your market niche.',
-      statLabel: 'BLENDED ROAS',
+      desc: 'Every business has different goals, audiences, and competition. That’s why we build customized SEO, content, and paid ad plans around your exact market.',
+      statLabel: 'AVERAGE AD ROAS',
       statValue: '4.8x',
     },
   ];
@@ -41,7 +41,7 @@ export default function AboutSection() {
             <em className="kx-grad-text">Measurable Results</em>
           </h2>
           <p className="font-sans text-[16px] sm:text-[17px] leading-[1.6] text-[#66665F] max-w-[58ch] mx-auto pt-2 m-0">
-            At DigitoMedia, we combine proven SEO tools, high-intent paid advertising, creative social media, and fast web engineering to turn digital visibility into qualified leads and sales.
+            At DigitoMedia, we use proven SEO tools, targeted Google &amp; Meta Ads, creative social media, and purposeful web design to help your business grow leads, enquiries, and sales.
           </p>
         </div>
 
@@ -97,12 +97,8 @@ export default function AboutSection() {
 
           {/* Right: Editorial Numbered Hairline Stack */}
           <div className="flex flex-col">
-            <span className="inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.06em] uppercase text-[#66665F]">
-              <i
-                className="w-2 h-2 rounded-full bg-[#D4FF00] inline-block"
-                style={{ boxShadow: '0 0 0 1.5px #121212' }}
-              />
-              <span>Why Your Business Should Choose Us</span>
+            <span className="font-mono text-[12px] tracking-[0.06em] uppercase text-[#66665F]">
+              Why Your Business Should Choose Us
             </span>
 
             <h3 className="font-serif font-normal text-[clamp(28px,3vw,40px)] leading-[1.12] tracking-[-0.02em] text-[#121212] mt-4 mb-0">

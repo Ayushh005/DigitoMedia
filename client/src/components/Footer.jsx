@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 
-export default function Footer() {
+export default function Footer({ onNavigate }) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -33,64 +34,59 @@ export default function Footer() {
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Top Row: Lockup + Links + Compact Newsletter */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-8">
-          {/* Lockup */}
-          <a href="#" className="inline-flex items-center gap-2.5 text-decoration-none shrink-0">
-            <span className="relative w-7 h-7 rounded-[7px] bg-white/10 border border-white/15 flex items-center justify-center p-1">
-              <img
-                src="/assets/images/logo2.png"
-                alt="DigitoMedia"
-                className="w-full h-full object-contain brightness-0 invert"
-                onError={(e) => {
-                  e.target.style.display = 'none';
-                }}
-              />
-              <span
-                className="absolute -right-[2px] -bottom-[2px] w-[7px] h-[7px] rounded-[2px] bg-[#D4FF00]"
-                style={{ boxShadow: '0 0 0 2px #0E0E0F' }}
-              />
-            </span>
-            <span className="font-serif text-[22px] font-normal tracking-[-0.02em] text-white leading-none">
-              DigitoMedia
-            </span>
-            <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#8A8A83] border-l border-[#2A2A2C] pl-2.5">
-              AI GROWTH AGENCY
-            </span>
+          {/* Brand Logo */}
+          <a
+            href="/"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('/');
+              }
+            }}
+            className="inline-flex items-center text-decoration-none shrink-0"
+          >
+            <BrandLogo dark />
           </a>
 
           {/* Navigation Links */}
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 list-none p-0 m-0">
             <li>
-              <a href="#about" className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
+              <a href="/#about" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('/#about'); } }} className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
                 About
               </a>
             </li>
             <li>
-              <a href="#services" className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
+              <a href="/#services" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('/#services'); } }} className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
                 Services
               </a>
             </li>
             <li>
-              <a href="#case-studies" className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
+              <a href="/#case-studies" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('/#case-studies'); } }} className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
                 Case Studies
               </a>
             </li>
             <li>
-              <a href="#tech-suite" className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
+              <a href="/next-gen-seo" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('/next-gen-seo'); } }} className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
                 AI Engine
               </a>
             </li>
             <li>
-              <a href="#faq" className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
+              <a href="/white-label-seo" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('/white-label-seo'); } }} className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
+                White Label
+              </a>
+            </li>
+            <li>
+              <a href="/#faq" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('/#faq'); } }} className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
                 FAQ
               </a>
             </li>
             <li>
-              <a href="#blog" className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
+              <a href="/#blog" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('/#blog'); } }} className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
                 Blog
               </a>
             </li>
             <li>
-              <a href="#audit-form" className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
+              <a href="/#audit-form" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('/#audit-form'); } }} className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
                 Contact
               </a>
             </li>

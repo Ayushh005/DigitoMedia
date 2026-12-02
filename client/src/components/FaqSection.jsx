@@ -5,28 +5,28 @@ export default function FaqSection() {
 
   const faqs = [
     {
-      q: 'What makes your AI-driven approach different from traditional digital marketing?',
-      a: 'Traditional digital marketing relies on historical data and manual analysis, while our AI-driven approach predicts trends early, optimizes bids and rankings in real time, scales personalization, provides deep competitive intelligence, and aligns every action around data-driven revenue decisions.',
+      q: 'What makes DigitoMedia different from a typical marketing agency?',
+      a: 'Many agencies send copy-paste checklists and wait months to adjust. We combine proven SEO tools, fast campaign updates, and custom strategies tailored to your exact market so every rupee goes toward real leads and sales.',
     },
     {
-      q: 'How long does it take to see results with AI-powered SEO?',
-      a: '1-4 Weeks: Initial setup, technical audit, website fixes, and AI model training specific to your business. 1-3 Months: Early ranking improvements, 20-50% organic traffic increase, and initial lead generation. 3-6 Months: Sustainable dominance with 100-300% traffic growth and measurable ROI.',
+      q: 'How long does it take to see results with SEO?',
+      a: 'Weeks 1–4: We audit your site, fix technical issues, and lock in the best buyer keywords. Months 1–3: Early ranking lifts and steady organic traffic growth. Months 3–6: Stronger page-one rankings and consistent enquiries.',
     },
     {
-      q: "What's the typical ROI with your AI marketing services?",
-      a: 'Clients typically achieve 3-5x average ROI within 6 months, a 40-60% reduction in customer acquisition cost (CAC), and 2.8x higher conversion rates compared to traditional marketing methods across SaaS, E-commerce, and B2B services.',
+      q: 'What kind of return can we expect from your marketing campaigns?',
+      a: 'Most clients see 3–5x return within 6 months, lower cost per lead (up to 45% savings on ads), and steady improvement in website enquiry rates compared to unoptimized campaigns.',
     },
     {
-      q: 'What is GEO (Generative Engine Optimization) and how does it work?',
-      a: 'GEO (Generative Engine Optimization) optimizes your digital presence for AI assistants and generative search platforms like ChatGPT, Google Gemini, and Microsoft Copilot—ensuring your brand is directly cited in conversational answers, unlike traditional SEO which focuses only on blue-link rankings.',
+      q: 'What is GEO (Generative Engine Optimization) and why does it matter?',
+      a: 'People increasingly ask ChatGPT, Google Gemini, and Copilot for business recommendations instead of clicking 10 blue links. GEO makes sure your business is trusted and mentioned right inside those AI answers.',
     },
     {
-      q: 'How do you measure and report success?',
-      a: 'We deliver transparent tracking via a 24/7 Real-Time Dashboard, detailed Monthly Performance Reports covering organic traffic growth, keyword velocity, CAC, ROAS, and MQLs, plus Quarterly Business Reviews with senior growth strategists.',
+      q: 'How do you keep us updated on campaign progress?',
+      a: 'You never have to guess where your budget goes. We share plain-English monthly reports showing your keyword rankings, website traffic, leads, and return on ad spend—plus regular check-in calls whenever you need.',
     },
     {
       q: 'Do you work with businesses in specific industries?',
-      a: 'Yes! Our digital marketing frameworks adapt across verticals with specialized expertise in SaaS & Technology, E-commerce, Healthcare & Wellness, Education & EdTech, B2B & Professional Services, and Real Estate & Construction.',
+      a: 'Yes! We have hands-on experience helping startups, SaaS companies, online stores, clinics & dentists, real estate developers, automotive dealerships, and law firms grow.',
     },
   ];
 

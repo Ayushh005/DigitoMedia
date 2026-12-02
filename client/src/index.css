@@ -100,6 +100,17 @@
   animation: klk-shine 11s linear infinite;
 }
 
+.kx-hero-shine-dark {
+  font-style: normal;
+  background-image: linear-gradient(100deg, transparent 42%, rgba(255, 255, 255, 0.92) 50%, transparent 58%), linear-gradient(90deg, #8FA8FF, #C4B5FD, #F472B6, #D4FF00, #8FA8FF);
+  background-size: 260% 100%, 300% 100%;
+  background-position: 160% 0, -40% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: klk-shine 11s linear infinite;
+}
+
 /* Animated 3-dot live chip indicator */
 .klk-dots {
   display: inline-flex;
@@ -237,6 +248,68 @@
 .kx-btn-outline:hover {
   border-color: var(--l-bh);
   background: #FFFFFF;
+}
+
+/* White Pill CTA & Dark-Glass Outline Pill for Black Hero */
+.kx-btn-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 52px;
+  padding: 0 6px 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #121212;
+  font-family: var(--l-sans);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.35s var(--l-ease), transform 0.25s var(--l-ease);
+}
+.kx-btn-white:hover {
+  background: #F0EFEA;
+}
+.kx-btn-white .kx-ar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--l-volt);
+  color: #121212;
+  display: grid;
+  place-items: center;
+  transition: transform 0.45s var(--l-ease);
+}
+.kx-btn-white:hover .kx-ar {
+  transform: translateX(3px);
+}
+
+.kx-btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 22px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  font-family: var(--l-sans);
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.35s var(--l-ease), background 0.35s var(--l-ease);
+}
+.kx-btn-outline-dark:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 /* 3D Strip Mask & Marquee */

@@ -8,14 +8,14 @@ export default function GrowthCaseStudies() {
         {/* Centered Header */}
         <div className="max-w-[780px] mx-auto text-center mb-14 space-y-3">
           <div className="font-mono text-[12px] tracking-[0.06em] uppercase text-[#66665F]">
-            VISIBILITY BOOSTED · AUDITED BENCHMARKS
+            VISIBILITY BOOSTED · REAL CLIENT RESULTS
           </div>
           <h2 className="font-serif font-normal text-[clamp(34px,4.2vw,54px)] leading-[1.06] tracking-[-0.022em] text-[#121212] m-0">
             Turning SEO Traffic into{' '}
-            <em className="kx-grad-text">Predictable Conversions</em>
+            <em className="kx-grad-text">Real Conversions</em>
           </h2>
           <p className="font-sans text-[16px] sm:text-[17px] leading-[1.6] text-[#66665F] max-w-[56ch] mx-auto pt-1 m-0">
-            See how our SEO and digital marketing strategies transition online businesses from stagnant baseline traffic to market-leading pipeline growth.
+            See how our SEO and digital marketing strategies help websites grow from quiet traffic to consistent daily enquiries.
           </p>
         </div>
 
@@ -96,14 +96,14 @@ export default function GrowthCaseStudies() {
                 <span className="font-sans text-[15px] text-[#66665F]">visitors / month</span>
               </div>
               <p className="font-sans text-[13.5px] text-[#3A3A36] mt-2 mb-0">
-                High-intent non-brand clicks delivered within 90 days across Google &amp; AI Search.
+                Steady non-branded visitors within 90 days from Google &amp; AI search.
               </p>
 
               <ul className="list-none p-0 m-0 mt-6 pt-5 border-t border-[rgba(18,18,18,0.08)] space-y-3">
                 <li className="flex items-center justify-between text-[14.5px] text-[#121212]">
                   <span className="flex items-center gap-2.5">
                     <Check className="w-4 h-4 text-[#0E9F6E] shrink-0" />
-                    Page Speed Time (CWV Passed)
+                    Fast Page Loading Time
                   </span>
                   <span className="font-mono text-[13px] font-semibold text-[#0E9F6E]">0.5s</span>
                 </li>

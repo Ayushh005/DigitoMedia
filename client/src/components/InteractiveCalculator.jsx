@@ -15,21 +15,17 @@ export default function InteractiveCalculator() {
         <div className="rounded-[24px] bg-white border border-[rgba(18,18,18,0.12)] p-7 sm:p-11 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left Sliders */}
           <div className="lg:col-span-6 space-y-6">
-            <span className="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#66665F]">
-              <i
-                className="w-2 h-2 rounded-full bg-[#D4FF00] inline-block"
-                style={{ boxShadow: '0 0 0 1.5px #121212' }}
-              />
-              <span>ROI GROWTH SIMULATOR</span>
+            <span className="font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#66665F]">
+              ROI GROWTH SIMULATOR
             </span>
 
             <h2 className="font-serif font-normal text-[clamp(30px,3.4vw,42px)] leading-[1.1] tracking-[-0.022em] text-[#121212] m-0">
-              Forecast your 6-month{' '}
-              <em className="kx-grad-text">revenue expansion</em>
+              See your 6-month{' '}
+              <em className="kx-grad-text">growth potential</em>
             </h2>
 
             <p className="font-sans text-[15px] leading-[1.6] text-[#66665F] m-0">
-              Adjust your monthly website visitors and PPC ad budget to project what DigitoMedia&apos;s SEO, GEO, and Google/Meta Ads framework delivers.
+              Slide your monthly website visitors and ad budget to see what consistent SEO and Google/Meta Ads can bring to your business.
             </p>
 
             {/* Slider 1 */}
@@ -106,19 +102,19 @@ export default function InteractiveCalculator() {
               </div>
 
               <div className="p-4 rounded-[14px] bg-white border border-[rgba(18,18,18,0.08)]">
-                <span className="font-sans text-[12.5px] text-[#66665F] block">Qualified MQLs</span>
+                <span className="font-sans text-[12.5px] text-[#66665F] block">Qualified Leads</span>
                 <div className="font-serif text-[32px] leading-tight text-[#121212] mt-1">
                   {projectedLeads.toLocaleString()}
                 </div>
-                <span className="font-mono text-[11px] text-[#4338CA]">High-intent leads</span>
+                <span className="font-mono text-[11px] text-[#4338CA]">Real enquiries</span>
               </div>
 
               <div className="p-4 rounded-[14px] bg-white border border-[rgba(18,18,18,0.08)]">
-                <span className="font-sans text-[12.5px] text-[#66665F] block">CAC Reduction</span>
+                <span className="font-sans text-[12.5px] text-[#66665F] block">Cost Per Lead</span>
                 <div className="font-serif text-[32px] leading-tight text-[#121212] mt-1">
                   -45%
                 </div>
-                <span className="font-mono text-[11px] text-[#0E9F6E]">Lower cost/lead</span>
+                <span className="font-mono text-[11px] text-[#0E9F6E]">Lower ad waste</span>
               </div>
 
               <div className="p-4 rounded-[14px] bg-white border border-[rgba(18,18,18,0.08)]">

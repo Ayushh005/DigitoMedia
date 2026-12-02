@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
@@ -12,16 +12,68 @@ import FaqSection from './components/FaqSection';
 import AuditLeadForm from './components/AuditLeadForm';
 import InsightsBlog from './components/InsightsBlog';
 import Footer from './components/Footer';
+import CategoryScreen from './components/CategoryScreen';
+import { allCategoryScreens } from './data/digitalMarketingScreens';
 import { X, ArrowRight, MessageCircle, AlertTriangle } from 'lucide-react';
 
 export default function App() {
+  const [currentPath, setCurrentPath] = useState(
+    () => window.location.pathname.replace(/\/+$/, '') || '/'
+  );
+  const [currentHash, setCurrentHash] = useState(
+    () => window.location.hash.replace(/^#/, '')
+  );
   const [auditModalOpen, setAuditModalOpen] = useState(false);
+  const [contactModalOpen, setContactModalOpen] = useState(false);
   const [modalUrl, setModalUrl] = useState('');
   const [selectedGoal, setSelectedGoal] = useState('SEO Traffic');
   const [auditScanning, setAuditScanning] = useState(false);
   const [auditDone, setAuditDone] = useState(false);
 
   const goals = ['SEO Traffic', 'PPC ROAS', 'GEO & ChatGPT', 'Web Speed', 'Leads & Sales'];
+
+  useEffect(() => {
+    const onPopState = () => {
+      setCurrentPath(window.location.pathname.replace(/\/+$/, '') || '/');
+      setCurrentHash(window.location.hash.replace(/^#/, ''));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigate = (to) => {
+    if (to.startsWith('#')) {
+      const hashId = to.slice(1);
+      setCurrentHash(hashId);
+      const targetEl = document.getElementById(hashId);
+      targetEl?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
+    const [rawPath, hash] = to.split('#');
+    const cleanPath = (rawPath || '/').replace(/\/+$/, '') || '/';
+    setCurrentHash(hash || '');
+
+    if (cleanPath !== currentPath) {
+      window.history.pushState({}, '', to);
+      setCurrentPath(cleanPath);
+    } else if (hash) {
+      window.history.replaceState({}, '', to);
+    }
+
+    setTimeout(() => {
+      if (hash) {
+        const el = document.getElementById(hash);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 60);
+  };
+
+  const activeScreen = allCategoryScreens[currentPath];
 
   const handleRunScan = (e) => {
     e?.preventDefault();
@@ -39,78 +91,89 @@ export default function App() {
     <div className="bg-[#F8F8F6] text-[#121212] font-sans antialiased min-h-screen relative">
       {/* Translucent Glass Sticky Header */}
       <Navbar
-        onOpenAudit={() => {
-          setAuditModalOpen(true);
-          setAuditDone(false);
-        }}
+        currentPath={currentPath}
+        onNavigate={navigate}
+        onOpenContact={() => setContactModalOpen(true)}
       />
 
-      {/* Main Content Flow */}
+      {/* Main Content Flow: Dedicated Screen OR Home Overview */}
       <main className="w-full relative">
-        <Hero
-          onOpenAudit={() => {
-            setAuditModalOpen(true);
-            setAuditDone(false);
-          }}
-        />
-        <AboutSection />
-        <ServicesBento />
-        <GrowthCaseStudies />
-        <InteractiveCalculator />
-        <AiProcessPipeline />
-        <ProprietaryTechSuite />
-        <Testimonials />
-        <FaqSection />
-        <AuditLeadForm />
-        <InsightsBlog />
-
-        {/* KudexaOS Signature Closing Band (kn-end) */}
-        <section className="py-16 lg:py-24 bg-[#F8F8F6]">
-          <div className="max-w-[1100px] mx-auto px-4 sm:px-6 text-center border-t border-[rgba(18,18,18,0.08)] pt-16 relative">
-            {/* Short Gradient Accent Line at Center Top Hairline */}
-            <div
-              className="absolute left-1/2 -top-[1px] -translate-x-1/2 w-[220px] h-[1px]"
-              style={{ background: 'linear-gradient(90deg, #4338CA, #7C3AED, #C026D3, #0E9F6E)' }}
-              aria-hidden="true"
+        {activeScreen ? (
+          <CategoryScreen
+            key={activeScreen.path}
+            screen={activeScreen}
+            activeSectionId={currentHash}
+            onNavigate={navigate}
+            onOpenContact={() => setContactModalOpen(true)}
+          />
+        ) : (
+          <>
+            <Hero
+              onOpenAudit={() => {
+                setAuditModalOpen(true);
+                setAuditDone(false);
+              }}
             />
+            <AboutSection />
+            <ServicesBento />
+            <GrowthCaseStudies />
+            <InteractiveCalculator />
+            <AiProcessPipeline />
+            <ProprietaryTechSuite />
+            <Testimonials />
+            <FaqSection />
+            <AuditLeadForm />
+            <InsightsBlog />
 
-            <h2 className="font-serif font-normal text-[clamp(36px,4.4vw,54px)] leading-[1.06] tracking-[-0.022em] text-[#121212] m-0">
-              Your business growth,{' '}
-              <em className="kx-grad-text">built to scale</em>
-            </h2>
+            {/* KudexaOS Signature Closing Band (Home only) */}
+            <section className="py-16 lg:py-24 bg-[#F8F8F6]">
+              <div className="max-w-[1100px] mx-auto px-4 sm:px-6 text-center border-t border-[rgba(18,18,18,0.08)] pt-16 relative">
+                {/* Short Gradient Accent Line at Center Top Hairline */}
+                <div
+                  className="absolute left-1/2 -top-[1px] -translate-x-1/2 w-[220px] h-[1px]"
+                  style={{ background: 'linear-gradient(90deg, #4338CA, #7C3AED, #C026D3, #0E9F6E)' }}
+                  aria-hidden="true"
+                />
 
-            <div className="mt-7 flex justify-center">
-              <button
-                type="button"
-                onClick={() => {
-                  setAuditModalOpen(true);
-                  setAuditDone(false);
-                }}
-                className="kx-btn h-[56px] text-[16px]"
-              >
-                <span>Get Free Website Audit</span>
-                <span className="kx-ar" aria-hidden="true">
-                  <ArrowRight className="w-4 h-4" />
-                </span>
-              </button>
-            </div>
+                <h2 className="font-serif font-normal text-[clamp(36px,4.4vw,54px)] leading-[1.06] tracking-[-0.022em] text-[#121212] m-0">
+                  Your business growth,{' '}
+                  <em className="kx-grad-text">built to scale</em>
+                </h2>
 
-            <div className="mt-4 font-sans text-[13.5px] text-[#6F6F68]">
-              <b className="text-[#121212] font-semibold">Free comprehensive audit</b> · SEO, Paid Ads &amp; GEO analysis in 4 hours
-            </div>
+                <div className="mt-7 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAuditModalOpen(true);
+                      setAuditDone(false);
+                    }}
+                    className="kx-btn h-[56px] text-[16px]"
+                  >
+                    <span>Get Free Website Audit</span>
+                    <span className="kx-ar" aria-hidden="true">
+                      <ArrowRight className="w-4 h-4" />
+                    </span>
+                  </button>
+                </div>
 
-            <a
-              href="#audit-form"
-              className="inline-block mt-2.5 font-sans text-[14px] font-medium text-[#3A3A36] border-b border-[rgba(18,18,18,0.16)] hover:border-[#121212] hover:text-[#121212] transition-colors text-decoration-none pb-0.5"
-            >
-              Or schedule your consultation call directly →
-            </a>
-          </div>
-        </section>
+                <div className="mt-4 font-sans text-[13.5px] text-[#6F6F68]">
+                  <b className="text-[#121212] font-semibold">Free comprehensive audit</b> · SEO, Paid Ads &amp; GEO analysis in 4 hours
+                </div>
+
+                <a
+                  href="#audit-form"
+                  className="inline-block mt-2.5 font-sans text-[14px] font-medium text-[#3A3A36] border-b border-[rgba(18,18,18,0.16)] hover:border-[#121212] hover:text-[#121212] transition-colors text-decoration-none pb-0.5"
+                >
+                  Or schedule your consultation call directly →
+                </a>
+              </div>
+            </section>
+          </>
+        )}
       </main>
 
       {/* Dark Footer with Oversized DigitoMedia Watermark */}
-      <Footer />
+      <Footer onNavigate={navigate} />
 
       {/* KudexaOS Split-Pane Free Website Audit Modal */}
       {auditModalOpen && (
@@ -312,6 +375,27 @@ export default function App() {
         </div>
       )}
 
+      {/* Subpage Consultation & Audit Form Modal */}
+      {contactModalOpen && (
+        <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto p-3 sm:p-6 bg-[rgba(18,18,18,0.4)] backdrop-blur-md">
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="relative w-full max-w-[660px] my-auto"
+          >
+            <button
+              type="button"
+              onClick={() => setContactModalOpen(false)}
+              aria-label="Close form modal"
+              className="absolute right-4 top-4 z-10 w-9 h-9 rounded-full bg-[#F8F8F6] border border-[rgba(18,18,18,0.12)] text-[#121212] grid place-items-center cursor-pointer hover:border-[#121212] transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            <AuditLeadForm isModal />
+          </div>
+        </div>
+      )}
+
       {/* Floating WhatsApp Support Pill Button */}
       <a
         href="https://wa.me/1234567890?text=Hello%20DigitoMedia,%20I%20would%20like%20to%20discuss%20scaling%20our%20growth"
@@ -320,7 +404,6 @@ export default function App() {
         className="fixed bottom-5 right-5 h-12 px-4 rounded-full bg-[#121212] text-white border border-[rgba(255,255,255,0.16)] inline-flex items-center gap-2.5 z-40 text-decoration-none hover:bg-black transition-colors"
         title="Chat with DigitoMedia Strategist on WhatsApp"
       >
-        <span className="w-2 h-2 rounded-full bg-[#D4FF00] animate-pulse" />
         <MessageCircle className="w-4 h-4 text-[#D4FF00]" />
         <span className="font-sans text-[13px] font-medium hidden sm:inline">Ask DigitoMedia</span>
       </a>

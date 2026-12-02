@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, Phone, Mail, MapPin } from 'lucide-react';
 
-export default function AuditLeadForm() {
+export default function AuditLeadForm({ isModal = false }) {
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -53,112 +53,36 @@ export default function AuditLeadForm() {
     }
   };
 
-  return (
-    <section className="py-20 lg:py-28 bg-[#F8F8F6] border-t border-[rgba(18,18,18,0.07)]" id="audit-form">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Context Column */}
-          <div className="lg:col-span-5 space-y-6">
-            <span className="inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.06em] uppercase text-[#66665F]">
-              <i
-                className="w-2 h-2 rounded-full bg-[#D4FF00] inline-block"
-                style={{ boxShadow: '0 0 0 1.5px #121212' }}
-              />
-              <span>FREE WEBSITE &amp; AI MARKETING AUDIT</span>
-            </span>
-
-            <h2 className="font-serif font-normal text-[clamp(34px,4vw,48px)] leading-[1.08] tracking-[-0.022em] text-[#121212] m-0">
-              Schedule a meeting or request your{' '}
-              <em className="kx-grad-text">free SEO audit</em>
-            </h2>
-
-            <p className="font-sans text-[15.5px] leading-[1.6] text-[#66665F] m-0">
-              Our senior strategists inspect your search visibility, Core Web Vitals speed, paid campaign ROI, and GEO readiness for ChatGPT &amp; Google Gemini.
-            </p>
-
-            {/* KudexaOS Step Cards */}
-            <ol className="list-none p-0 m-0 space-y-3 pt-2">
-              <li className="flex items-start gap-3.5 p-4 rounded-[14px] bg-white border border-[rgba(18,18,18,0.1)]">
-                <i className="w-6 h-6 rounded-full bg-[#121212] text-[#D4FF00] font-mono text-[11px] font-semibold not-italic grid place-items-center shrink-0 mt-0.5">
-                  1
-                </i>
-                <div>
-                  <b className="block font-sans text-[14px] font-semibold text-[#121212]">
-                    Full Technical &amp; SERP Audit
-                  </b>
-                  <span className="font-sans text-[13px] text-[#66665F]">
-                    Keyword rankings, site speed, and competitor intelligence
-                  </span>
-                </div>
-              </li>
-              <li className="flex items-start gap-3.5 p-4 rounded-[14px] bg-white border border-[rgba(18,18,18,0.08)]">
-                <i className="w-6 h-6 rounded-full bg-[#F0EFEA] text-[#121212] border border-[rgba(18,18,18,0.12)] font-mono text-[11px] font-semibold not-italic grid place-items-center shrink-0 mt-0.5">
-                  2
-                </i>
-                <div>
-                  <b className="block font-sans text-[14px] font-semibold text-[#121212]">
-                    Custom Growth Blueprint
-                  </b>
-                  <span className="font-sans text-[13px] text-[#66665F]">
-                    Tailored SEO, PPC, SMM &amp; GEO execution plan within 4 hours
-                  </span>
-                </div>
-              </li>
-            </ol>
-
-            {/* Direct Contact Strip */}
-            <div className="pt-4 border-t border-[rgba(18,18,18,0.08)] space-y-2.5 text-[14px] text-[#3A3A36]">
-              <a
-                href="tel:+1234567890"
-                className="flex items-center gap-2.5 text-[#121212] font-medium text-decoration-none hover:underline"
-              >
-                <Phone className="w-4 h-4 text-[#66665F]" />
-                <span>Call Now: +1 (234) 567-890</span>
-              </a>
-              <a
-                href="mailto:hello@digitomedia.com"
-                className="flex items-center gap-2.5 text-[#121212] font-medium text-decoration-none hover:underline"
-              >
-                <Mail className="w-4 h-4 text-[#66665F]" />
-                <span>hello@digitomedia.com</span>
-              </a>
-              <div className="flex items-center gap-2.5 text-[#66665F]">
-                <MapPin className="w-4 h-4" />
-                <span>Tech City, TC 10001 · India &amp; Global Operations</span>
-              </div>
-            </div>
+  const formCard = (
+    <div className={`${isModal ? '' : 'lg:col-span-7'} bg-white rounded-[24px] border border-[rgba(18,18,18,0.12)] p-6 sm:p-10`}>
+      {submitted ? (
+        <div className="text-center py-12 space-y-4">
+          <div className="w-14 h-14 rounded-full bg-[#D4FF00] text-[#121212] grid place-items-center mx-auto">
+            <CheckCircle2 className="w-7 h-7" />
           </div>
-
-          {/* Right Form Surface */}
-          <div className="lg:col-span-7 bg-white rounded-[24px] border border-[rgba(18,18,18,0.12)] p-7 sm:p-10">
-            {submitted ? (
-              <div className="text-center py-12 space-y-4">
-                <div className="w-14 h-14 rounded-full bg-[#D4FF00] text-[#121212] grid place-items-center mx-auto">
-                  <CheckCircle2 className="w-7 h-7" />
-                </div>
-                <h3 className="font-serif text-[30px] font-normal text-[#121212] m-0">
-                  Audit Request Registered
-                </h3>
-                <p className="font-sans text-[15px] text-[#66665F] max-w-md mx-auto">
-                  Your telemetry ID is{' '}
-                  <strong className="font-mono text-[#121212] bg-[#F0EFEA] px-2 py-0.5 rounded">
-                    {telemetryId}
-                  </strong>
-                  . Our senior AI strategist will reach out within 4 hours.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="kx-btn-outline"
-                >
-                  Submit Another Website
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6F68] pb-3 border-b border-[rgba(18,18,18,0.08)]">
-                  ENTER YOUR DOMAIN &amp; GROWTH OBJECTIVES
-                </div>
+          <h3 className="font-serif text-[30px] font-normal text-[#121212] m-0">
+            Audit Request Received!
+          </h3>
+          <p className="font-sans text-[15px] text-[#66665F] max-w-md mx-auto">
+            Your reference number is{' '}
+            <strong className="font-mono text-[#121212] bg-[#F0EFEA] px-2 py-0.5 rounded">
+              {telemetryId}
+            </strong>
+            . Our team will review your website and get back to you within 4 hours.
+          </p>
+          <button
+            type="button"
+            onClick={() => setSubmitted(false)}
+            className="kx-btn-outline"
+          >
+            Submit Another Website
+          </button>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6F68] pb-3 border-b border-[rgba(18,18,18,0.08)]">
+            TELL US ABOUT YOUR WEBSITE &amp; GOALS
+          </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -272,6 +196,8 @@ export default function AuditLeadForm() {
                       <option value="email">Email Marketing</option>
                       <option value="branding">Branding &amp; Identity</option>
                       <option value="whitelabel">White Label Services</option>
+                      <option value="packages">Packages Inquiry</option>
+                      <option value="training">Training &amp; Internship</option>
                     </select>
                   </div>
                   <div>
@@ -335,7 +261,87 @@ export default function AuditLeadForm() {
                 </p>
               </form>
             )}
+    </div>
+  );
+
+  if (isModal) {
+    return formCard;
+  }
+
+  return (
+    <section className="py-20 lg:py-28 bg-[#F8F8F6] border-t border-[rgba(18,18,18,0.07)]" id="audit-form">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left Context Column */}
+          <div className="lg:col-span-5 space-y-6">
+            <span className="font-mono text-[12px] tracking-[0.06em] uppercase text-[#66665F]">
+              FREE WEBSITE &amp; AI MARKETING AUDIT
+            </span>
+
+            <h2 className="font-serif font-normal text-[clamp(34px,4vw,48px)] leading-[1.08] tracking-[-0.022em] text-[#121212] m-0">
+              Schedule a meeting or request your{' '}
+              <em className="kx-grad-text">free SEO audit</em>
+            </h2>
+
+            <p className="font-sans text-[15.5px] leading-[1.6] text-[#66665F] m-0">
+              Our senior strategists inspect your search visibility, Core Web Vitals speed, paid campaign ROI, and GEO readiness for ChatGPT &amp; Google Gemini.
+            </p>
+
+            {/* KudexaOS Step Cards */}
+            <ol className="list-none p-0 m-0 space-y-3 pt-2">
+              <li className="flex items-start gap-3.5 p-4 rounded-[14px] bg-white border border-[rgba(18,18,18,0.1)]">
+                <i className="w-6 h-6 rounded-full bg-[#121212] text-[#D4FF00] font-mono text-[11px] font-semibold not-italic grid place-items-center shrink-0 mt-0.5">
+                  1
+                </i>
+                <div>
+                  <b className="block font-sans text-[14px] font-semibold text-[#121212]">
+                    Full Technical &amp; SERP Audit
+                  </b>
+                  <span className="font-sans text-[13px] text-[#66665F]">
+                    Keyword rankings, site speed, and competitor intelligence
+                  </span>
+                </div>
+              </li>
+              <li className="flex items-start gap-3.5 p-4 rounded-[14px] bg-white border border-[rgba(18,18,18,0.08)]">
+                <i className="w-6 h-6 rounded-full bg-[#F0EFEA] text-[#121212] border border-[rgba(18,18,18,0.12)] font-mono text-[11px] font-semibold not-italic grid place-items-center shrink-0 mt-0.5">
+                  2
+                </i>
+                <div>
+                  <b className="block font-sans text-[14px] font-semibold text-[#121212]">
+                    Custom Growth Blueprint
+                  </b>
+                  <span className="font-sans text-[13px] text-[#66665F]">
+                    Tailored SEO, PPC, SMM &amp; GEO execution plan within 4 hours
+                  </span>
+                </div>
+              </li>
+            </ol>
+
+            {/* Direct Contact Strip */}
+            <div className="pt-4 border-t border-[rgba(18,18,18,0.08)] space-y-2.5 text-[14px] text-[#3A3A36]">
+              <a
+                href="tel:+1234567890"
+                className="flex items-center gap-2.5 text-[#121212] font-medium text-decoration-none hover:underline"
+              >
+                <Phone className="w-4 h-4 text-[#66665F]" />
+                <span>Call Now: +1 (234) 567-890</span>
+              </a>
+              <a
+                href="mailto:hello@digitomedia.com"
+                className="flex items-center gap-2.5 text-[#121212] font-medium text-decoration-none hover:underline"
+              >
+                <Mail className="w-4 h-4 text-[#66665F]" />
+                <span>hello@digitomedia.com</span>
+              </a>
+              <div className="flex items-center gap-2.5 text-[#66665F]">
+                <MapPin className="w-4 h-4" />
+                <span>Tech City, TC 10001 · India &amp; Global Operations</span>
+              </div>
+            </div>
           </div>
+
+          {/* Right Form Surface */}
+          {formCard}
         </div>
       </div>
     </section>

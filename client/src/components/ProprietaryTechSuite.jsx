@@ -62,11 +62,7 @@ export default function ProprietaryTechSuite() {
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#66665F]">
-                    <i
-                      className="w-2 h-2 rounded-full bg-[#D4FF00] inline-block"
-                      style={{ boxShadow: '0 0 0 1.5px #121212' }}
-                    />
+                  <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#66665F]">
                     MODULE {pil.num}
                   </span>
                 </div>
