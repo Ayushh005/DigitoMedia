@@ -1,0 +1,284 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --l-canvas: #F8F8F6;
+  --l-surface: #FFFFFF;
+  --l-deep: #F0EFEA;
+  --l-ink: #121212;
+  --l-ink2: #3A3A36;
+  --l-mute: #66665F;
+  --l-sub: #6F6F68;
+  --l-b: rgba(18, 18, 18, 0.12);
+  --l-bs: rgba(18, 18, 18, 0.07);
+  --l-bh: rgba(18, 18, 18, 0.32);
+  --l-volt: #D4FF00;
+  --l-on-volt: #121212;
+  --l-btn: #121212;
+  --l-btn-ink: #F8F8F6;
+  --l-btn-h: #000000;
+  --l-glass: rgba(248, 248, 246, 0.84);
+  --l-grad: linear-gradient(90deg, #4338CA, #7C3AED, #C026D3, #0E9F6E, #4338CA);
+  --l-shine: linear-gradient(100deg, transparent 42%, rgba(255, 255, 255, 0.9) 50%, transparent 58%);
+  --l-foot: #0E0E0F;
+  --l-serif: "Newsreader", Georgia, serif;
+  --l-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --l-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --l-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --l-ease2: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+    background-color: var(--l-canvas);
+  }
+  body {
+    background-color: var(--l-canvas);
+    color: var(--l-ink);
+    font-family: var(--l-sans);
+    overflow-x: hidden;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+::selection {
+  background-color: var(--l-volt);
+  color: var(--l-ink);
+}
+
+/* Flowing Brand Gradient Text (from KudexaOS look8) */
+@keyframes klk-flow {
+  to { background-position: -300% 0; }
+}
+
+@keyframes klk-shine {
+  0% { background-position: 160% 0, -40% 0; }
+  22% { background-position: 160% 0, -106% 0; }
+  32% { background-position: -60% 0, -136% 0; }
+  100% { background-position: -60% 0, -340% 0; }
+}
+
+@keyframes klk-dot {
+  0%, 100% { background: #5A5A55; }
+  15%, 45% { background: var(--l-volt); }
+}
+
+@keyframes klk-ring {
+  0% { transform: scale(0.4); opacity: 0.9; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+@keyframes kx-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.kx-grad-text {
+  font-style: normal;
+  background: var(--l-grad);
+  background-size: 300% 100%;
+  background-position: -40% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: klk-flow 8s linear infinite;
+}
+
+.kx-hero-shine {
+  font-style: normal;
+  background-image: var(--l-shine), var(--l-grad);
+  background-size: 260% 100%, 300% 100%;
+  background-position: 160% 0, -40% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: klk-shine 11s linear infinite;
+}
+
+/* Animated 3-dot live chip indicator */
+.klk-dots {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #121212;
+}
+.klk-dots i {
+  width: 4px;
+  height: 4px;
+  border-radius: 99px;
+  background: #5A5A55;
+  animation: klk-dot 2.4s var(--l-ease2) infinite;
+}
+.klk-dots i:nth-child(2) { animation-delay: 0.4s; }
+.klk-dots i:nth-child(3) { animation-delay: 0.8s; }
+
+/* Pulsing ring dot */
+.klk-live {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--l-volt);
+  box-shadow: 0 0 0 1.5px var(--l-ink);
+  flex: none;
+}
+.klk-live::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 99px;
+  border: 1px solid var(--l-bh);
+  opacity: 0;
+  animation: klk-ring 2.6s var(--l-ease) infinite;
+}
+
+/* Signature KudexaOS Black Pill CTA with Volt Arrow Circle */
+.kx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 52px;
+  padding: 0 6px 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--l-btn);
+  color: var(--l-btn-ink);
+  font-family: var(--l-sans);
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.35s var(--l-ease);
+}
+.kx-btn:hover {
+  background: var(--l-btn-h);
+}
+.kx-btn .kx-ar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--l-volt);
+  color: var(--l-ink);
+  display: grid;
+  place-items: center;
+  transition: transform 0.45s var(--l-ease);
+}
+.kx-btn:hover .kx-ar {
+  transform: translateX(3px);
+}
+
+.kx-btn-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 6px 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--l-btn);
+  color: var(--l-btn-ink);
+  font-family: var(--l-sans);
+  font-weight: 500;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.35s var(--l-ease);
+}
+.kx-btn-sm:hover {
+  background: var(--l-btn-h);
+}
+.kx-btn-sm .kx-ar-sm {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--l-volt);
+  color: var(--l-ink);
+  display: grid;
+  place-items: center;
+  transition: transform 0.45s var(--l-ease);
+}
+.kx-btn-sm:hover .kx-ar-sm {
+  transform: translateX(3px);
+}
+
+.kx-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 22px;
+  border: 1px solid var(--l-b);
+  border-radius: 999px;
+  background: var(--l-surface);
+  color: var(--l-ink);
+  font-family: var(--l-sans);
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.35s var(--l-ease), background 0.35s var(--l-ease);
+}
+.kx-btn-outline:hover {
+  border-color: var(--l-bh);
+  background: #FFFFFF;
+}
+
+/* 3D Strip Mask & Marquee */
+.kx-strip-mask {
+  -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.kx-marquee-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: kx-marquee 42s linear infinite;
+}
+.kx-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Footer Giant Watermark */
+.kx-footer-watermark {
+  font-family: var(--l-serif);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.78;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0) 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Clean Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--l-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(18, 18, 18, 0.18);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(18, 18, 18, 0.35);
+}

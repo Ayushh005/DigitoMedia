@@ -1,0 +1,155 @@
+import React, { useState } from 'react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
+
+export default function Footer() {
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const handleSubscribe = async (e) => {
+    e.preventDefault();
+    if (!email) return;
+    setLoading(true);
+
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSubscribed(true);
+      }
+    } catch (err) {
+      setSubscribed(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <footer className="bg-[#0E0E0F] text-[#A8A8A0] pt-12 pb-6 relative overflow-hidden">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Top Row: Lockup + Links + Compact Newsletter */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-8">
+          {/* Lockup */}
+          <a href="#" className="inline-flex items-center gap-2.5 text-decoration-none shrink-0">
+            <span className="relative w-7 h-7 rounded-[7px] bg-white/10 border border-white/15 flex items-center justify-center p-1">
+              <img
+                src="/assets/images/logo2.png"
+                alt="DigitoMedia"
+                className="w-full h-full object-contain brightness-0 invert"
+                onError={(e) => {
+                  e.target.style.display = 'none';
+                }}
+              />
+              <span
+                className="absolute -right-[2px] -bottom-[2px] w-[7px] h-[7px] rounded-[2px] bg-[#D4FF00]"
+                style={{ boxShadow: '0 0 0 2px #0E0E0F' }}
+              />
+            </span>
+            <span className="font-serif text-[22px] font-normal tracking-[-0.02em] text-white leading-none">
+              DigitoMedia
+            </span>
+            <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#8A8A83] border-l border-[#2A2A2C] pl-2.5">
+              AI GROWTH AGENCY
+            </span>
+          </a>
+
+          {/* Navigation Links */}
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 list-none p-0 m-0">
+            <li>
+              <a href="#about" className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
+                About
+              </a>
+            </li>
+            <li>
+              <a href="#services" className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
+                Services
+              </a>
+            </li>
+            <li>
+              <a href="#case-studies" className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
+                Case Studies
+              </a>
+            </li>
+            <li>
+              <a href="#tech-suite" className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
+                AI Engine
+              </a>
+            </li>
+            <li>
+              <a href="#faq" className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
+                FAQ
+              </a>
+            </li>
+            <li>
+              <a href="#blog" className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
+                Blog
+              </a>
+            </li>
+            <li>
+              <a href="#audit-form" className="text-[14px] text-[#A8A8A0] hover:text-white transition-colors text-decoration-none">
+                Contact
+              </a>
+            </li>
+          </ul>
+
+          {/* Compact Subscribe Input */}
+          <div className="w-full lg:w-auto lg:min-w-[290px]">
+            {subscribed ? (
+              <div className="inline-flex items-center gap-2 text-[13px] text-[#D4FF00] font-medium">
+                <CheckCircle2 className="w-4 h-4" />
+                <span>Subscribed to Performance Pulse</span>
+              </div>
+            ) : (
+              <form onSubmit={handleSubscribe} className="flex items-center gap-2">
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Email for growth insights"
+                  className="flex-1 min-w-0 h-10 px-4 rounded-full bg-[#161618] border border-[#2A2A2C] text-[13px] text-white placeholder-[#8A8A83] focus:outline-none focus:border-[#D4FF00]"
+                />
+                <button
+                  type="submit"
+                  disabled={loading}
+                  aria-label="Subscribe"
+                  className="h-10 px-4 rounded-full bg-[#D4FF00] text-[#121212] font-sans text-[13px] font-semibold border-0 cursor-pointer hover:bg-[#E2FF4D] transition-colors inline-flex items-center gap-1 shrink-0"
+                >
+                  <span>{loading ? '...' : 'Subscribe'}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+
+        {/* KudexaOS Signature Giant Oversized Faded Serif Watermark */}
+        <div className="h-[64px] sm:h-[108px] overflow-hidden text-left sm:text-center pt-2">
+          <div className="kx-footer-watermark text-[78px] sm:text-[148px] lg:text-[176px]">
+            DigitoMedia
+          </div>
+        </div>
+
+        {/* Bottom Legal & Contact Bar */}
+        <div className="border-t border-[#222224] pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[12px] text-[#8A8A83]">
+          <div>
+            <b className="text-[#E6E6E0] font-medium">© {new Date().getFullYear()} DigitoMedia</b>
+            <span> · AI-Driven Digital Marketing Agency · +1 (234) 567-890 · hello@digitomedia.com</span>
+          </div>
+          <div className="flex items-center gap-5">
+            <a href="#" className="text-[#8A8A83] hover:text-white text-decoration-none transition-colors">
+              Privacy Policy
+            </a>
+            <a href="#" className="text-[#8A8A83] hover:text-white text-decoration-none transition-colors">
+              Terms of Service
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

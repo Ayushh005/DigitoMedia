@@ -1,0 +1,11 @@
+{
+  "name": "digitomedia-mern",
+  "version": "1.0.0",
+  "description": "DigitoMedia Full-Stack MERN Application",
+  "scripts": {
+    "start": "node server/server.js",
+    "server": "node server/server.js",
+    "client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client"
+  }
+}

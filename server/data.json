@@ -1,0 +1,58 @@
+{
+  "leads": [
+    {
+      "id": 1795760617512,
+      "firstName": "Ayush",
+      "lastName": "Sarraf",
+      "email": "ayush@example.com",
+      "phone": "",
+      "companyName": "",
+      "websiteUrl": "https://digitomedia.in",
+      "service": "geo",
+      "budget": "10k-20k",
+      "objectives": "",
+      "newsletterOptIn": false,
+      "createdAt": "2026-11-27T06:23:37.512Z"
+    },
+    {
+      "id": 1795761426063,
+      "firstName": "Ayush",
+      "lastName": "Sarraf",
+      "email": "ayush@luxuryagency.com",
+      "phone": "+919876543210",
+      "companyName": "",
+      "websiteUrl": "https://luxurybrand.ai",
+      "service": "seo",
+      "budget": "5k-10k",
+      "objectives": "",
+      "newsletterOptIn": false,
+      "createdAt": "2026-11-27T06:37:06.063Z"
+    },
+    {
+      "id": 1796127026076,
+      "firstName": "Test",
+      "lastName": "Verify",
+      "email": "test@digitomedia.com",
+      "phone": "",
+      "companyName": "",
+      "websiteUrl": "https://digitomedia.in",
+      "service": "seo",
+      "budget": "3k-5k",
+      "objectives": "",
+      "newsletterOptIn": false,
+      "createdAt": "2026-12-01T12:10:26.076Z"
+    }
+  ],
+  "subscribers": [
+    {
+      "id": 1795761432820,
+      "email": "growth@techcompany.com",
+      "subscribedAt": "2026-11-27T06:37:12.820Z"
+    },
+    {
+      "id": 1796127026081,
+      "email": "verify@digitomedia.com",
+      "subscribedAt": "2026-12-01T12:10:26.081Z"
+    }
+  ]
+}
