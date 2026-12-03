@@ -1,19 +1,40 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 export default function BrandLogo({ dark = false }) {
+  const uid = useId().replace(/:/g, '');
   const titleColor = dark ? '#FFFFFF' : '#121212';
+  const dotColor = dark ? '#C084FC' : '#7C3AED';
+  const starGradId = `dm-nexus-star-${uid}`;
 
   return (
     <span className="inline-flex items-center gap-2.5 shrink-0">
-      {/* Client Official Logo Mark (Transparent RGBA) */}
-      <img
-        src="/assets/images/client-logo-icon.png"
-        alt="DigitoMedia Logo"
-        className="h-[28px] sm:h-[32px] w-auto object-contain shrink-0 block"
-        onError={(e) => {
-          e.target.src = '/assets/images/logo2.png';
-        }}
-      />
+      {/* DM Nexus — Peak & Funnel Monogram */}
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 48 48"
+        className="w-[30px] h-[30px] sm:w-[34px] sm:h-[34px] shrink-0 block"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id={starGradId} x1="35" y1="4" x2="44" y2="13" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#EA580C" />
+            <stop offset="100%" stopColor="#C026D3" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M9.5 39.5V10.5C9.5 8.8 11.6 8 12.8 9.2L21.8 19.8L29 11C35.2 12.8 39.4 17.9 39.4 24.4C39.4 33 32.6 39.5 23.2 39.5H9.5Z"
+          fill="none"
+          stroke={titleColor}
+          strokeWidth="5.2"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        />
+        <path
+          d="M39.5 4.2C39.9 6.9 41.1 8.1 43.8 8.5C41.1 8.9 39.9 10.1 39.5 12.8C39.1 10.1 37.9 8.9 35.2 8.5C37.9 8.1 39.1 6.9 39.5 4.2Z"
+          fill={`url(#${starGradId})`}
+        />
+        <circle cx="21.8" cy="29.6" r="2.9" fill={dotColor} />
+      </svg>
 
       <span
         className="font-serif text-[20px] sm:text-[24px] font-medium tracking-[-0.02em] leading-none translate-y-[2px] inline-block"
@@ -21,26 +42,6 @@ export default function BrandLogo({ dark = false }) {
       >
         DigitoMedia
       </span>
-
-      {/*
-      === PREVIOUS CUSTOM KINETIC ASCENT SVG LOGO (Commented out — ready to restore anytime) ===
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="2 2 36 36"
-        className="w-8 h-8 shrink-0 block"
-        fill="none"
-        aria-hidden="true"
-      >
-        <rect x="2" y="2" width="36" height="36" rx="9" fill={dark ? '#F8F8F6' : '#121212'} />
-        <rect x="10" y="18" width="4.2" height="12" rx="2.1" fill={dark ? '#121212' : '#FFFFFF'} opacity="0.55" />
-        <rect x="17" y="13" width="4.2" height="17" rx="2.1" fill={dark ? '#121212' : '#FFFFFF'} opacity="0.85" />
-        <path
-          d="M24 10.5c3.8 1.2 6.5 4.8 6.5 9.5s-2.7 8.3-6.5 9.5v-4.3c1.6-.9 2.5-2.8 2.5-5.2s-.9-4.3-2.5-5.2v-4.3z"
-          fill={dark ? '#121212' : '#FFFFFF'}
-        />
-        <circle cx="12.1" cy="12.5" r="2.6" fill="#D4FF00" />
-      </svg>
-      */}
     </span>
   );
 }
