@@ -1,34 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { ArrowRight, Check, X as XIcon } from 'lucide-react';
 import HeroBackdrop from './HeroBackdrop';
 
-export default function CategoryScreen({ screen, activeSectionId, onNavigate, onOpenContact }) {
-  const [activePill, setActivePill] = useState(() => {
-    const match = screen.subSections.find((s) => s.id === activeSectionId);
-    return match ? match.id : screen.subSections[0]?.id || '';
-  });
-
-  useEffect(() => {
-    const match = screen.subSections.find((s) => s.id === activeSectionId);
-    setActivePill(match ? match.id : screen.subSections[0]?.id || '');
-  }, [screen.path, activeSectionId, screen.subSections]);
-
-  const handleJump = (id) => {
-    setActivePill(id);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  };
-
+export default function CategoryScreen({ screen, onNavigate, onOpenContact }) {
   return (
     <div className="bg-[#F8F8F6] text-[#121212]">
       {/* Obsidian Black Editorial Hero */}
-      <section className="relative bg-[#0E0E0F] text-white overflow-hidden pt-12 sm:pt-16 pb-16 border-b border-white/10">
+      <section className="relative bg-[#0E0E0F] text-white overflow-hidden pt-10 sm:pt-16 pb-12 sm:pb-16 border-b border-white/10">
         <HeroBackdrop />
         <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col items-center text-center max-w-[920px] mx-auto">
-            <h1 className="font-serif font-normal text-[clamp(38px,5.4vw,68px)] leading-[1.05] tracking-[-0.025em] text-white m-0">
+            <h1 className="font-serif font-normal text-[clamp(30px,5.4vw,68px)] leading-[1.07] sm:leading-[1.05] tracking-[-0.025em] text-white m-0">
               {screen.heroTitlePrefix}
               <em className="kx-hero-shine-dark not-italic inline-block">
                 {screen.heroTitleHighlight}
@@ -49,16 +31,14 @@ export default function CategoryScreen({ screen, activeSectionId, onNavigate, on
                       />
                     )}
                     <span
-                      className={`inline-flex items-center gap-2 font-sans text-[14px] sm:text-[15px] font-medium ${
-                        isLast ? 'text-white' : 'text-[#D2D2CB]'
-                      }`}
+                      className={`inline-flex items-center gap-2 font-sans text-[14px] sm:text-[15px] font-medium ${isLast ? 'text-white' : 'text-[#D2D2CB]'
+                        }`}
                     >
                       <i
-                        className={`not-italic font-mono text-[12px] ${
-                          isLast
-                            ? 'bg-[#D4FF00] text-[#121212] px-1.5 py-0.5 rounded-[4px] font-semibold'
-                            : 'text-[#A8A8A0]'
-                        }`}
+                        className={`not-italic font-mono text-[12px] ${isLast
+                          ? 'bg-[#7C3AED] text-white px-1.5 py-0.5 rounded-[4px] font-semibold'
+                          : 'text-[#A8A8A0]'
+                          }`}
                       >
                         {num}
                       </i>
@@ -74,11 +54,11 @@ export default function CategoryScreen({ screen, activeSectionId, onNavigate, on
             </p>
 
             {/* CTAs -> High-Contrast White Pill + Dark Glass Outline Pill */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-7">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-7 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={onOpenContact}
-                className="kx-btn-white"
+                className="kx-btn-white w-full sm:w-auto justify-between sm:justify-center"
               >
                 <span>Open Strategy Form</span>
                 <span className="kx-ar" aria-hidden="true">
@@ -88,47 +68,18 @@ export default function CategoryScreen({ screen, activeSectionId, onNavigate, on
               <button
                 type="button"
                 onClick={() => onNavigate('/')}
-                className="kx-btn-outline-dark"
+                className="kx-btn-outline-dark w-full sm:w-auto justify-center"
               >
                 <span>← Back to Home</span>
               </button>
             </div>
-
-            {/* Segmented In-Page Jump Pill Bar for All Sub-Elements on Dark Hero */}
-            {screen.subSections.length > 1 && (
-              <div className="inline-flex flex-wrap justify-center gap-1 mt-10 p-1.5 rounded-[12px] bg-white/[0.07] border border-white/15 backdrop-blur-md max-w-full">
-                {screen.subSections.map((sub) => {
-                  const isCur = activePill === sub.id;
-                  return (
-                    <button
-                      key={sub.id}
-                      type="button"
-                      onClick={() => handleJump(sub.id)}
-                      className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] font-sans text-[13px] font-medium transition-all cursor-pointer border-0 ${
-                        isCur
-                          ? 'bg-white text-[#121212]'
-                          : 'bg-transparent text-[#B8B8B0] hover:bg-white/10 hover:text-white'
-                      }`}
-                    >
-                      <i className={`not-italic font-mono text-[10.5px] ${isCur ? 'text-[#121212]' : 'text-[#8A8A83]'}`}>
-                        {sub.num}
-                      </i>
-                      <span>{sub.title.split('(')[0].trim()}</span>
-                      {isCur && (
-                        <span className="absolute left-3 right-3 bottom-1 h-[2px] rounded-full bg-[#D4FF00]" />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
           </div>
 
           {/* 3-Metric Hairline Strip on Obsidian Surface */}
-          <div className="mt-12 rounded-[20px] bg-[#161618] border border-white/15 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/10 max-w-[960px] mx-auto">
+          <div className="mt-10 sm:mt-12 rounded-[20px] bg-[#161618] border border-white/15 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/10 max-w-[960px] mx-auto">
             {screen.heroStats.map((st, idx) => (
-              <div key={idx} className="p-6 text-center">
-                <div className="font-serif text-[38px] leading-none text-white">
+              <div key={idx} className="p-5 sm:p-6 text-center">
+                <div className="font-serif text-[32px] sm:text-[38px] leading-none text-white">
                   {st.value}
                 </div>
                 <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#A8A8A0] mt-2">
@@ -154,7 +105,7 @@ export default function CategoryScreen({ screen, activeSectionId, onNavigate, on
                         <img
                           src={sub.image}
                           alt={sub.title}
-                          className="w-full h-[270px] sm:h-[310px] object-cover"
+                          className="w-full h-[200px] sm:h-[290px] lg:h-[310px] object-cover object-center"
                           onError={(e) => {
                             e.target.style.display = 'none';
                           }}
@@ -182,7 +133,7 @@ export default function CategoryScreen({ screen, activeSectionId, onNavigate, on
                             {sub.tagline}
                           </span>
                         </div>
-                        <span className="px-2.5 py-1 rounded-[6px] bg-[#D4FF00] text-[#121212] font-mono text-[14px] font-semibold shrink-0">
+                        <span className="px-2.5 py-1 rounded-[6px] bg-[#7C3AED] text-white font-mono text-[14px] font-semibold shrink-0">
                           {sub.metrics.primary}
                         </span>
                       </div>
@@ -226,9 +177,9 @@ export default function CategoryScreen({ screen, activeSectionId, onNavigate, on
                       <button
                         type="button"
                         onClick={onOpenContact}
-                        className="kx-btn"
+                        className="kx-btn w-full sm:w-auto justify-between"
                       >
-                        <span>Get Proposal for {sub.title.split('(')[0].trim()}</span>
+                        <span className="truncate">Get Proposal for {sub.title.split('(')[0].trim()}</span>
                         <span className="kx-ar" aria-hidden="true">
                           <ArrowRight className="w-4 h-4" />
                         </span>
@@ -264,10 +215,10 @@ export default function CategoryScreen({ screen, activeSectionId, onNavigate, on
                 <div
                   key={sub.id}
                   id={sub.id}
-                  className="bg-white rounded-[22px] border border-[rgba(18,18,18,0.12)] hover:border-[rgba(18,18,18,0.32)] transition-colors p-7 sm:p-9 flex flex-col justify-between scroll-mt-24"
+                  className="bg-white rounded-[22px] border border-[rgba(18,18,18,0.12)] hover:border-[rgba(18,18,18,0.32)] transition-colors p-5 sm:p-9 flex flex-col justify-between scroll-mt-24"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-3 mb-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
                       <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#66665F]">
                         {sub.num} · {sub.badge}
                       </span>
@@ -277,11 +228,11 @@ export default function CategoryScreen({ screen, activeSectionId, onNavigate, on
                     </div>
 
                     {sub.image && (
-                      <div className="rounded-[12px] overflow-hidden border border-[rgba(18,18,18,0.08)] bg-[#F0EFEA] h-44 mb-5">
+                      <div className="rounded-[12px] overflow-hidden border border-[rgba(18,18,18,0.08)] bg-[#F0EFEA] h-48 sm:h-56 mb-5">
                         <img
                           src={sub.image}
                           alt={sub.title}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover object-center"
                           onError={(e) => {
                             e.target.style.display = 'none';
                           }}
@@ -364,7 +315,7 @@ export default function CategoryScreen({ screen, activeSectionId, onNavigate, on
                     <span className="font-sans text-[17px] font-semibold text-[#121212]">
                       {screen.comparison.rightTitle}
                     </span>
-                    <span className="px-2 py-0.5 rounded-[5px] bg-[#D4FF00] text-[#121212] font-mono text-[10.5px] font-semibold">
+                    <span className="px-2 py-0.5 rounded-[5px] bg-[#7C3AED] text-white font-mono text-[10.5px] font-semibold">
                       DIGITOMEDIA
                     </span>
                   </div>

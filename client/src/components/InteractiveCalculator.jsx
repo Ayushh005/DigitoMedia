@@ -12,7 +12,7 @@ export default function InteractiveCalculator() {
   return (
     <section className="py-20 lg:py-24 bg-[#F8F8F6] border-t border-[rgba(18,18,18,0.07)]" id="calculator">
       <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="rounded-[24px] bg-white border border-[rgba(18,18,18,0.12)] p-7 sm:p-11 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="rounded-[24px] bg-white border border-[rgba(18,18,18,0.12)] p-5 sm:p-11 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 items-center">
           {/* Left Sliders */}
           <div className="lg:col-span-6 space-y-6">
             <span className="font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#66665F]">
@@ -82,47 +82,47 @@ export default function InteractiveCalculator() {
           </div>
 
           {/* Right Recessed #F0EFEA Output Deck */}
-          <div className="lg:col-span-6 rounded-[20px] bg-[#F0EFEA] border border-[rgba(18,18,18,0.08)] p-6 sm:p-7 space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-[rgba(18,18,18,0.08)]">
-              <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#66665F]">
+          <div className="lg:col-span-6 rounded-[20px] bg-[#F0EFEA] border border-[rgba(18,18,18,0.08)] p-4 sm:p-7 space-y-4 sm:space-y-5">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[rgba(18,18,18,0.08)]">
+              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.06em] text-[#66665F]">
                 PROJECTED 6-MONTH RUN RATE
               </span>
-              <span className="px-2 py-0.5 rounded-[5px] bg-[#D4FF00] text-[#121212] font-mono text-[10.5px] font-semibold">
+              <span className="px-2 py-0.5 rounded-[5px] bg-[#7C3AED] text-white font-mono text-[10px] sm:text-[10.5px] font-semibold shrink-0">
                 LIVE MODEL
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div className="p-4 rounded-[14px] bg-white border border-[rgba(18,18,18,0.08)]">
-                <span className="font-sans text-[12.5px] text-[#66665F] block">Projected Visitors</span>
-                <div className="font-serif text-[32px] leading-tight text-[#121212] mt-1">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+              <div className="p-3 sm:p-4 rounded-[14px] bg-white border border-[rgba(18,18,18,0.08)]">
+                <span className="font-sans text-[11.5px] sm:text-[12.5px] text-[#66665F] block">Projected Visitors</span>
+                <div className="font-serif text-[24px] sm:text-[32px] leading-tight text-[#121212] mt-1">
                   {projectedTraffic.toLocaleString()}
                 </div>
-                <span className="font-mono text-[11px] text-[#0E9F6E]">+240% velocity</span>
+                <span className="font-mono text-[10.5px] sm:text-[11px] text-[#0E9F6E]">+240% velocity</span>
               </div>
 
-              <div className="p-4 rounded-[14px] bg-white border border-[rgba(18,18,18,0.08)]">
-                <span className="font-sans text-[12.5px] text-[#66665F] block">Qualified Leads</span>
-                <div className="font-serif text-[32px] leading-tight text-[#121212] mt-1">
+              <div className="p-3 sm:p-4 rounded-[14px] bg-white border border-[rgba(18,18,18,0.08)]">
+                <span className="font-sans text-[11.5px] sm:text-[12.5px] text-[#66665F] block">Qualified Leads</span>
+                <div className="font-serif text-[24px] sm:text-[32px] leading-tight text-[#121212] mt-1">
                   {projectedLeads.toLocaleString()}
                 </div>
-                <span className="font-mono text-[11px] text-[#4338CA]">Real enquiries</span>
+                <span className="font-mono text-[10.5px] sm:text-[11px] text-[#4338CA]">Real enquiries</span>
               </div>
 
-              <div className="p-4 rounded-[14px] bg-white border border-[rgba(18,18,18,0.08)]">
-                <span className="font-sans text-[12.5px] text-[#66665F] block">Cost Per Lead</span>
-                <div className="font-serif text-[32px] leading-tight text-[#121212] mt-1">
+              <div className="p-3 sm:p-4 rounded-[14px] bg-white border border-[rgba(18,18,18,0.08)]">
+                <span className="font-sans text-[11.5px] sm:text-[12.5px] text-[#66665F] block">Cost Per Lead</span>
+                <div className="font-serif text-[24px] sm:text-[32px] leading-tight text-[#121212] mt-1">
                   -45%
                 </div>
-                <span className="font-mono text-[11px] text-[#0E9F6E]">Lower ad waste</span>
+                <span className="font-mono text-[10.5px] sm:text-[11px] text-[#0E9F6E]">Lower ad waste</span>
               </div>
 
-              <div className="p-4 rounded-[14px] bg-white border border-[rgba(18,18,18,0.08)]">
-                <span className="font-sans text-[12.5px] text-[#66665F] block">Estimated Revenue</span>
-                <div className="font-serif text-[32px] leading-tight text-[#121212] mt-1">
+              <div className="p-3 sm:p-4 rounded-[14px] bg-white border border-[rgba(18,18,18,0.08)]">
+                <span className="font-sans text-[11.5px] sm:text-[12.5px] text-[#66665F] block">Estimated Revenue</span>
+                <div className="font-serif text-[24px] sm:text-[32px] leading-tight text-[#121212] mt-1">
                   ${projectedRevenue.toLocaleString()}
                 </div>
-                <span className="font-mono text-[11px] text-[#121212]">4.8x avg ROAS</span>
+                <span className="font-mono text-[10.5px] sm:text-[11px] text-[#121212]">4.8x avg ROAS</span>
               </div>
             </div>
 

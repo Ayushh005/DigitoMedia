@@ -50,11 +50,10 @@ export default function AiProcessPipeline() {
               className="relative flex md:flex-col items-start md:items-center md:text-center gap-4 md:gap-3"
             >
               <i
-                className={`relative z-10 w-[30px] h-[30px] rounded-full grid place-items-center font-mono text-[12px] not-italic shrink-0 ${
-                  idx === 0
-                    ? 'bg-[#121212] text-[#D4FF00] border border-[#121212]'
+                className={`relative z-10 w-[30px] h-[30px] rounded-full grid place-items-center font-mono text-[12px] not-italic shrink-0 ${idx === 0
+                    ? 'bg-[#7C3AED] text-white border border-[#7C3AED]'
                     : 'bg-[#F8F8F6] text-[#3A3A36] border border-[rgba(18,18,18,0.16)]'
-                }`}
+                  }`}
               >
                 {st.num}
               </i>

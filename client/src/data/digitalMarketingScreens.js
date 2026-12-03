@@ -139,6 +139,7 @@ export const digitalMarketingScreens = {
         badge: 'NEAR-ME SEARCH',
         tagline: 'Help Nearby Customers Find Your Business First',
         desc: 'Connect with customers actively searching in your city or neighborhood. We create clear location pages, clean up your business listings across directories, and help you show up when nearby buyers search for your services.',
+        image: '/assets/images/svc-local-seo.jpg',
         metrics: { primary: '+180%', label: 'More Local Calls' },
         points: [
           'Custom service-area and city pages for your locations',
@@ -155,6 +156,7 @@ export const digitalMarketingScreens = {
         badge: 'SHOPIFY · WOOCOMMERCE',
         tagline: 'Bring Free Organic Shoppers to Your Product Pages',
         desc: 'Built for online stores that want more product orders from Google without paying rising ad costs on every click. We clean up your category structure, product pages, and store speed so shoppers find you easily.',
+        image: '/assets/images/svc-ecommerce.jpg',
         metrics: { primary: '4.5x', label: 'Store Organic ROI' },
         points: [
           'Clean category & collection pages that rank on Google',
@@ -171,6 +173,7 @@ export const digitalMarketingScreens = {
         badge: 'MARKETPLACE GROWTH',
         tagline: 'Rank Your Products Higher Inside Amazon Search',
         desc: 'When shoppers search on Amazon, ranking on page one makes all the difference. We improve your titles, bullet points, backend keywords, and visuals so more shoppers click your listing and place orders.',
+        image: '/assets/images/svc-amazon.jpg',
         metrics: { primary: '+145%', label: 'Listing Sales Lift' },
         points: [
           'Research the exact search terms Amazon buyers use most',
@@ -187,6 +190,7 @@ export const digitalMarketingScreens = {
         badge: 'STARTUP FRIENDLY',
         tagline: 'Affordable SEO Plans Built for Growing Startups',
         desc: 'At DigitoMedia, we provide affordable SEO services for startups and small businesses. You get practical, focused work that fits lean budgets—helping you compete directly with bigger brands in your market.',
+        image: '/assets/images/svc-small-business.jpg',
         metrics: { primary: '-45%', label: 'Lower Cost Per Lead' },
         points: [
           'Practical plans designed specifically for startup budgets',
@@ -203,6 +207,7 @@ export const digitalMarketingScreens = {
         badge: 'TOP 3 MAP PACK',
         tagline: 'Stand Out on Google Maps & Earn Customer Trust',
         desc: 'We optimize your Google Business Profile from top to bottom—improving categories, posting regular updates and photos, encouraging authentic customer reviews, and helping you reach the Top 3 local map results.',
+        image: '/assets/images/svc-maps.jpg',
         metrics: { primary: 'Top 3', label: 'Map Pack Results' },
         points: [
           'Complete Google Business Profile setup and category tuning',
@@ -254,6 +259,7 @@ export const digitalMarketingScreens = {
         badge: 'PROPERTY & DEVELOPERS',
         tagline: 'Bring Direct Property Buyers Without Heavy Portal Fees',
         desc: 'Help buyers find your residential projects, commercial spaces, and local listings directly on Google and Maps—so you generate genuine site-visit enquiries instead of relying only on third-party property portals.',
+        image: '/assets/images/ind-realestate.jpg',
         metrics: { primary: 'Top 3', label: 'Neighborhood Search' },
         points: [
           'Location, project, and floor-plan pages built to rank locally',
@@ -287,6 +293,7 @@ export const digitalMarketingScreens = {
         badge: 'DENTAL PRACTICES',
         tagline: 'Attract More Local Patients for High-Value Treatments',
         desc: 'Show up first when nearby families search for implants, aligners, cosmetic care, or an emergency dentist. We optimize your Google Maps listing and treatment pages so local patients book directly with you.',
+        image: '/assets/images/ind-dental.jpg',
         metrics: { primary: '+40%', label: 'More Bookings' },
         points: [
           'Dedicated pages for implants, aligners, whitening, and family care',
@@ -320,6 +327,7 @@ export const digitalMarketingScreens = {
         badge: 'DEALERSHIPS & SERVICES',
         tagline: 'Drive More Showroom Visits & Service Bay Bookings',
         desc: 'Put your dealership and service center in front of local drivers searching for specific models, pre-owned cars, or trusted maintenance—helping you sell more vehicles directly.',
+        image: '/assets/images/ind-automotive.jpg',
         metrics: { primary: '3.2x', label: 'Showroom Leads' },
         points: [
           'Make, model, and inventory pages structured for Google',
@@ -336,6 +344,7 @@ export const digitalMarketingScreens = {
         badge: 'LEGAL PRACTICES',
         tagline: 'Win High-Value Case Consultations Organically',
         desc: 'Rank for competitive practice areas—from corporate advisory to family and injury law—with credible attorney profiles and reassuring pages that turn anxious searchers into consultation calls.',
+        image: '/assets/images/ind-lawfirm.jpg',
         metrics: { primary: '2.8x', label: 'Case Enquiries' },
         points: [
           'Clear practice-area pages written in plain, reassuring language',
@@ -474,6 +483,7 @@ export const digitalMarketingScreens = {
         badge: 'OFF-PAGE SEO TRUST',
         tagline: 'Honest Editorial Backlinks That Google Trusts',
         desc: 'Quality backlinks help Google trust your website faster. We run clean, manual outreach campaigns to earn natural links inside real industry articles—never spammy directories or risky link shortcuts.',
+        image: '/assets/images/svc-links.jpg',
         metrics: { primary: 'White-Hat', label: '100% Manual Outreach' },
         points: [
           'Find where competitors earn links and spot safe opportunities',
@@ -490,6 +500,7 @@ export const digitalMarketingScreens = {
         badge: 'INDUSTRY PUBLICATIONS',
         tagline: 'Share Your Expertise on Respected Niche Websites',
         desc: 'Publish thoughtful, custom-written guest articles on real, high-traffic websites in your industry—helping new readers discover your brand while earning natural SEO backlinks.',
+        image: '/assets/images/svc-guestpost.jpg',
         metrics: { primary: 'DA 50–80', label: 'Real Niche Sites' },
         points: [
           'Hand-picked real blogs with genuine readers—zero link farms',
@@ -659,6 +670,93 @@ export const whiteLabelScreens = {
   '/white-label-ppc-smo': digitalMarketingScreens['/white-label-ppc-smo'],
 };
 
+export const designDevelopmentScreens = {
+  '/design-development': {
+    path: '/design-development',
+    eyebrow: 'DESIGN & DEVELOPMENT · HIGH-CONVERTING WEBSITES',
+    heroTitlePrefix: 'Responsive websites built to ',
+    heroTitleHighlight: 'turn visitors into leads',
+    heroSubtitle:
+      'We provide web design services that make businesses look professional and generate enquiries—including custom website design, WordPress development, and SEO-friendly online stores built with a clear purpose.',
+    steps: ['01 Purposeful Design', '02 WordPress & Ecommerce', '03 Leads & Sales'],
+    heroImage: '/assets/images/6.png',
+    heroStats: [
+      { value: '<0.5s', label: 'Fast Load Speed' },
+      { value: '+40%', label: 'More Website Enquiries' },
+      { value: '100%', label: 'Mobile & SEO Ready' },
+    ],
+    comparison: {
+      title: 'Generic Templates vs. DigitoMedia Custom Websites',
+      leftTitle: 'Standard Look-Alike Templates',
+      leftPoints: [
+        'Bloated themes that load slowly and frustrate mobile visitors',
+        'Focused only on looking pretty with weak contact & enquiry funnels',
+        'Messy page structure that makes Google SEO harder to rank',
+      ],
+      rightTitle: 'DigitoMedia Design & Development',
+      rightPoints: [
+        'Clean, responsive layouts tailored cleanly to strengthen your brand',
+        'Fast loading speeds across mobile, tablet, and desktop screens',
+        'Built-in SEO structure and clear calls to action for leads & sales',
+      ],
+    },
+    subSections: [
+      {
+        id: 'custom-website-design',
+        num: '01',
+        title: 'Custom Website Design',
+        badge: 'BRAND CREDIBILITY · CONVERSION UX',
+        tagline: 'Websites Built With Clear Purpose—Not Just Decoration',
+        desc: "We don't believe a website should simply look good; it should have a clear purpose. Our custom website designs strengthen your brand, build instant credibility with new visitors, and guide them naturally toward contacting your business.",
+        image: '/assets/images/6.png',
+        metrics: { primary: '+40%', label: 'Enquiry Conversion Lift' },
+        points: [
+          'Bespoke visual layout tailored to your brand personality and audience',
+          'Clear page hierarchy and persuasive messaging on every section',
+          'Seamless viewing across smartphones, tablets, and large desktops',
+          'Prominent enquiry forms and click-to-call actions built for leads',
+        ],
+        why: 'Strengthens trust in the first 5 seconds so visitors stay, read, and reach out instead of bouncing.',
+      },
+      {
+        id: 'wordpress-ecommerce',
+        num: '02',
+        title: 'WordPress & Ecommerce Stores',
+        badge: 'WORDPRESS · SHOPIFY · WOOCOMMERCE',
+        tagline: 'Flexible Websites & Stores Easy for Your Team to Manage',
+        desc: 'From flexible WordPress company sites and high-converting campaign landing pages to complete SEO-friendly e-commerce stores—we engineer clean, dependable storefronts designed for smooth browsing and effortless checkouts.',
+        image: '/assets/images/svc-ecommerce.jpg',
+        metrics: { primary: 'SEO-First', label: 'Clean Store Structure' },
+        points: [
+          'Custom WordPress themes and easy-to-update page sections',
+          'High-converting product pages, filters, and streamlined checkouts',
+          'Built-in SEO-friendly URLs, schema, and clean mobile menus',
+          'Secure forms, analytics tracking, and payment integration setup',
+        ],
+        why: 'Gives your business a fast, scalable online home that works seamlessly for both buyers and your team.',
+      },
+      {
+        id: 'speed-seo-ux',
+        num: '03',
+        title: 'Speed, Branding & Site Optimization',
+        badge: 'CORE WEB VITALS · BRAND VOICE',
+        tagline: 'Sub-Second Speed Paired With Consistent Visual Identity',
+        desc: 'Beyond design and code, we unify your website speed, logo & brand visual consistency, and technical SEO readiness—turning sluggish pages into sharp, credible storefronts ready to rank on Google and scale paid ads.',
+        image: '/assets/images/svc-small-business.jpg',
+        metrics: { primary: '<0.5s', label: 'Target Page Speed' },
+        points: [
+          'Clean code and image optimization keeping page load times under 0.5s',
+          'Cohesive typography, colors, logo, and visual identity system',
+          'Clean HTML headings and mobile responsiveness Google loves',
+          'Post-launch testing, security basics, and ongoing support',
+        ],
+        why: 'Every second saved in load speed lowers bounce rate and lifts returns from both SEO and PPC ads.',
+      },
+    ],
+  },
+};
+
 export const allCategoryScreens = {
   ...digitalMarketingScreens,
+  ...designDevelopmentScreens,
 };

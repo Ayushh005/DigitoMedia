@@ -2,18 +2,6 @@ import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 
 export default function ServicesBento() {
-  const [activePill, setActivePill] = useState('seo');
-
-  const navItems = [
-    { id: 'seo', num: '01', label: 'SEO' },
-    { id: 'ppc', num: '02', label: 'PPC Ads' },
-    { id: 'webdev', num: '03', label: 'Web Design' },
-    { id: 'smm', num: '04', label: 'Social Media' },
-    { id: 'content', num: '05', label: 'Content' },
-    { id: 'email', num: '06', label: 'Email' },
-    { id: 'branding', num: '07', label: 'Branding' },
-  ];
-
   const flagshipServices = [
     {
       id: 'svc-seo',
@@ -130,19 +118,11 @@ export default function ServicesBento() {
     },
   ];
 
-  const handleNavClick = (id) => {
-    setActivePill(id);
-    const el = document.getElementById(`svc-${id}`);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  };
-
   return (
     <section className="py-20 lg:py-28 bg-[#F8F8F6] border-t border-[rgba(18,18,18,0.07)]" id="services">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
-        {/* KudexaOS Intro Header + Segmented Pill Navigation Bar */}
-        <div className="flex flex-col items-center text-center mb-10">
+        {/* Intro Header */}
+        <div className="flex flex-col items-center text-center mb-12">
           <span className="font-mono text-[12px] tracking-[0.06em] uppercase text-[#66665F] mb-3">
             OUR SERVICES · FULL-SPECTRUM EXECUTION
           </span>
@@ -150,33 +130,6 @@ export default function ServicesBento() {
             The digital marketing system behind{' '}
             <em className="kx-grad-text">your business growth</em>
           </h2>
-
-          {/* Recessed Segmented Pill Bar (kn-osnav) */}
-          <div className="inline-flex flex-wrap justify-center gap-1 mt-7 p-1.5 rounded-[12px] bg-[#F0EFEA] border border-[rgba(18,18,18,0.07)] max-w-full">
-            {navItems.map((nav) => {
-              const isCur = activePill === nav.id;
-              return (
-                <button
-                  key={nav.id}
-                  type="button"
-                  onClick={() => handleNavClick(nav.id)}
-                  className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] font-sans text-[13.5px] font-medium transition-all cursor-pointer border-0 ${
-                    isCur
-                      ? 'bg-white text-[#121212] shadow-[0_0_0_1px_rgba(18,18,18,0.12)]'
-                      : 'bg-transparent text-[#66665F] hover:bg-white/70 hover:text-[#121212]'
-                  }`}
-                >
-                  <i className={`not-italic font-mono text-[11px] ${isCur ? 'text-[#121212]' : 'text-[#6F6F68]'}`}>
-                    {nav.num}
-                  </i>
-                  <span>{nav.label}</span>
-                  {isCur && (
-                    <span className="absolute left-3 right-3 bottom-1 h-[2px] rounded-full bg-[#D4FF00]" />
-                  )}
-                </button>
-              );
-            })}
-          </div>
         </div>
 
         {/* Flagship 3 Alternating OS Showcases (SEO, PPC, Web Design) */}
@@ -194,11 +147,10 @@ export default function ServicesBento() {
                       key={tIdx}
                       type="button"
                       onClick={() => setTabSelections((prev) => ({ ...prev, [svc.key]: tIdx }))}
-                      className={`px-3 py-1.5 rounded-full font-sans text-[12px] font-medium transition-all cursor-pointer border ${
-                        currentTab === tIdx
-                          ? 'bg-[#121212] text-white border-[#121212]'
-                          : 'bg-white text-[#3A3A36] border-[rgba(18,18,18,0.12)] hover:border-[rgba(18,18,18,0.3)]'
-                      }`}
+                      className={`px-3 py-1.5 rounded-full font-sans text-[12px] font-medium transition-all cursor-pointer border ${currentTab === tIdx
+                        ? 'bg-[#121212] text-white border-[#121212]'
+                        : 'bg-white text-[#3A3A36] border-[rgba(18,18,18,0.12)] hover:border-[rgba(18,18,18,0.3)]'
+                        }`}
                     >
                       {tabName}
                     </button>
@@ -210,16 +162,16 @@ export default function ServicesBento() {
                   <img
                     src={svc.image}
                     alt={svc.imageAlt}
-                    className="w-full h-[270px] sm:h-[310px] object-cover"
+                    className="w-full h-[200px] sm:h-[290px] lg:h-[310px] object-cover object-center"
                     onError={(e) => {
                       e.target.style.display = 'none';
                     }}
                   />
-                  <div className="p-4 bg-white border-t border-[rgba(18,18,18,0.08)] flex items-center justify-between gap-4">
+                  <div className="p-4 bg-white border-t border-[rgba(18,18,18,0.08)] flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 sm:gap-4">
                     <p className="font-sans text-[13px] text-[#3A3A36] m-0">
                       {currentMetric.note}
                     </p>
-                    <span className="px-2.5 py-1 rounded-[6px] bg-[#D4FF00] text-[#121212] font-mono text-[13px] font-semibold shrink-0">
+                    <span className="px-2.5 py-1 rounded-[6px] bg-gradient-to-r from-[#F97316] via-[#C026D3] to-[#2563EB] text-white font-mono text-[13px] font-semibold shrink-0">
                       {currentMetric.kpi}
                     </span>
                   </div>
@@ -301,7 +253,7 @@ export default function ServicesBento() {
               <div
                 key={card.id}
                 id={card.id}
-                className="bg-white rounded-[20px] border border-[rgba(18,18,18,0.1)] p-7 sm:p-9 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_210px] gap-6 items-center hover:border-[rgba(18,18,18,0.28)] transition-colors scroll-mt-24"
+                className="bg-white rounded-[20px] border border-[rgba(18,18,18,0.1)] p-5 sm:p-9 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_210px] gap-6 items-center hover:border-[rgba(18,18,18,0.28)] transition-colors scroll-mt-24"
               >
                 {/* Left Content */}
                 <div>
@@ -329,9 +281,9 @@ export default function ServicesBento() {
                 </div>
 
                 {/* Right Bespoke Mini UI Widget (KudexaOS `.kn-gxv` style) */}
-                <div className="flex justify-center">
+                <div className="flex justify-center w-full">
                   {card.widgetType === 'social' && (
-                    <div className="w-full max-w-[210px] space-y-2">
+                    <div className="w-full sm:max-w-[210px] space-y-2">
                       <div className="p-2.5 rounded-[12px] bg-white border border-[rgba(18,18,18,0.1)] flex items-center gap-2.5 text-[12px] font-medium text-[#121212]">
                         <span className="w-6 h-6 rounded-[6px] bg-[#E1306C] text-white font-mono text-[10px] grid place-items-center font-bold">IG</span>
                         <span>Reels &amp; Carousels</span>
@@ -341,19 +293,19 @@ export default function ServicesBento() {
                         <span>Authority Calendar</span>
                       </div>
                       <div className="p-2.5 rounded-[12px] bg-[#121212] text-white text-[12px]">
-                        <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-[#D4FF00] block">ORGANIC REACH</span>
+                        <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-[#F472B6] block">ORGANIC REACH</span>
                         <span className="font-serif text-[16px]">+190% Follower Growth</span>
                       </div>
                     </div>
                   )}
 
                   {card.widgetType === 'content' && (
-                    <div className="w-full max-w-[210px] space-y-2">
+                    <div className="w-full sm:max-w-[210px] space-y-2">
                       <div className="p-2.5 rounded-[12px] bg-[#F8F8F6] border border-[rgba(18,18,18,0.07)] text-[11.5px] text-[#6F6F68]">
                         <s>Generic AI Filler</s>
                       </div>
                       <div className="p-3.5 rounded-[12px] bg-[#121212] text-white">
-                        <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-[#D4FF00] block mb-1">
+                        <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-[#C4B5FD] block mb-1">
                           SEO + BRAND VOICE
                         </span>
                         <span className="font-serif text-[14px] leading-snug block">
@@ -364,7 +316,7 @@ export default function ServicesBento() {
                   )}
 
                   {card.widgetType === 'email' && (
-                    <div className="w-full max-w-[210px] space-y-2">
+                    <div className="w-full sm:max-w-[210px] space-y-2">
                       <div className="p-2.5 rounded-[12px] bg-white border border-[rgba(18,18,18,0.1)] relative pr-11">
                         <span className="font-sans text-[12px] font-semibold text-[#121212] block">Welcome Sequence</span>
                         <small className="text-[10.5px] text-[#6F6F68]">Day 0 · Lead magnet</small>
@@ -379,7 +331,7 @@ export default function ServicesBento() {
                   )}
 
                   {card.widgetType === 'branding' && (
-                    <div className="w-full max-w-[210px] p-4 rounded-[14px] bg-[#F8F8F6] border border-[rgba(18,18,18,0.1)] space-y-2.5">
+                    <div className="w-full sm:max-w-[210px] p-4 rounded-[14px] bg-[#F8F8F6] border border-[rgba(18,18,18,0.1)] space-y-2.5">
                       <span className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#BE185D] font-bold block">
                         BRAND SYSTEM
                       </span>
@@ -387,9 +339,9 @@ export default function ServicesBento() {
                         Logo, Voice &amp; Visual Kit
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="w-5 h-5 rounded-full bg-[#121212]" />
-                        <span className="w-5 h-5 rounded-full bg-[#D4FF00] border border-[rgba(18,18,18,0.2)]" />
-                        <span className="w-5 h-5 rounded-full bg-[#4338CA]" />
+                        <span className="w-5 h-5 rounded-full bg-[#F97316]" />
+                        <span className="w-5 h-5 rounded-full bg-[#C026D3]" />
+                        <span className="w-5 h-5 rounded-full bg-[#2563EB]" />
                         <span className="ml-auto font-mono text-[10px] text-[#66665F]">100% Custom</span>
                       </div>
                     </div>

@@ -13,13 +13,13 @@
   --l-b: rgba(18, 18, 18, 0.12);
   --l-bs: rgba(18, 18, 18, 0.07);
   --l-bh: rgba(18, 18, 18, 0.32);
-  --l-volt: #D4FF00;
-  --l-on-volt: #121212;
+  --l-volt: #7C3AED;
+  --l-on-volt: #FFFFFF;
   --l-btn: #121212;
   --l-btn-ink: #F8F8F6;
   --l-btn-h: #000000;
   --l-glass: rgba(248, 248, 246, 0.84);
-  --l-grad: linear-gradient(90deg, #4338CA, #7C3AED, #C026D3, #0E9F6E, #4338CA);
+  --l-grad: linear-gradient(90deg, #EA580C, #C026D3, #7C3AED, #2563EB, #EA580C);
   --l-shine: linear-gradient(100deg, transparent 42%, rgba(255, 255, 255, 0.9) 50%, transparent 58%);
   --l-foot: #0E0E0F;
   --l-serif: "Newsreader", Georgia, serif;
@@ -31,10 +31,10 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     color-scheme: light;
     background-color: var(--l-canvas);
   }
+
   body {
     background-color: var(--l-canvas);
     color: var(--l-ink);
@@ -48,34 +48,67 @@
 
 ::selection {
   background-color: var(--l-volt);
-  color: var(--l-ink);
+  color: #FFFFFF;
 }
 
 /* Flowing Brand Gradient Text (from KudexaOS look8) */
 @keyframes klk-flow {
-  to { background-position: -300% 0; }
+  to {
+    background-position: -300% 0;
+  }
 }
 
 @keyframes klk-shine {
-  0% { background-position: 160% 0, -40% 0; }
-  22% { background-position: 160% 0, -106% 0; }
-  32% { background-position: -60% 0, -136% 0; }
-  100% { background-position: -60% 0, -340% 0; }
+  0% {
+    background-position: 160% 0, -40% 0;
+  }
+
+  22% {
+    background-position: 160% 0, -106% 0;
+  }
+
+  32% {
+    background-position: -60% 0, -136% 0;
+  }
+
+  100% {
+    background-position: -60% 0, -340% 0;
+  }
 }
 
 @keyframes klk-dot {
-  0%, 100% { background: #5A5A55; }
-  15%, 45% { background: var(--l-volt); }
+
+  0%,
+  100% {
+    background: #5A5A55;
+  }
+
+  15%,
+  45% {
+    background: var(--l-volt);
+  }
 }
 
 @keyframes klk-ring {
-  0% { transform: scale(0.4); opacity: 0.9; }
-  100% { transform: scale(1.7); opacity: 0; }
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
 }
 
 @keyframes kx-marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .kx-grad-text {
@@ -102,7 +135,7 @@
 
 .kx-hero-shine-dark {
   font-style: normal;
-  background-image: linear-gradient(100deg, transparent 42%, rgba(255, 255, 255, 0.92) 50%, transparent 58%), linear-gradient(90deg, #8FA8FF, #C4B5FD, #F472B6, #D4FF00, #8FA8FF);
+  background-image: linear-gradient(100deg, transparent 42%, rgba(255, 255, 255, 0.92) 50%, transparent 58%), linear-gradient(90deg, #FB923C, #F472B6, #C084FC, #60A5FA, #FB923C);
   background-size: 260% 100%, 300% 100%;
   background-position: 160% 0, -40% 0;
   -webkit-background-clip: text;
@@ -121,6 +154,7 @@
   border-radius: 999px;
   background: #121212;
 }
+
 .klk-dots i {
   width: 4px;
   height: 4px;
@@ -128,8 +162,14 @@
   background: #5A5A55;
   animation: klk-dot 2.4s var(--l-ease2) infinite;
 }
-.klk-dots i:nth-child(2) { animation-delay: 0.4s; }
-.klk-dots i:nth-child(3) { animation-delay: 0.8s; }
+
+.klk-dots i:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.klk-dots i:nth-child(3) {
+  animation-delay: 0.8s;
+}
 
 /* Pulsing ring dot */
 .klk-live {
@@ -141,6 +181,7 @@
   box-shadow: 0 0 0 1.5px var(--l-ink);
   flex: none;
 }
+
 .klk-live::after {
   content: "";
   position: absolute;
@@ -151,7 +192,7 @@
   animation: klk-ring 2.6s var(--l-ease) infinite;
 }
 
-/* Signature KudexaOS Black Pill CTA with Volt Arrow Circle */
+/* Signature Black Pill CTA with Solid Violet Arrow Circle */
 .kx-btn {
   display: inline-flex;
   align-items: center;
@@ -171,20 +212,23 @@
   white-space: nowrap;
   transition: background 0.35s var(--l-ease);
 }
+
 .kx-btn:hover {
   background: var(--l-btn-h);
 }
+
 .kx-btn .kx-ar {
   flex: none;
   width: 40px;
   height: 40px;
   border-radius: 999px;
   background: var(--l-volt);
-  color: var(--l-ink);
+  color: #FFFFFF;
   display: grid;
   place-items: center;
   transition: transform 0.45s var(--l-ease);
 }
+
 .kx-btn:hover .kx-ar {
   transform: translateX(3px);
 }
@@ -208,20 +252,23 @@
   white-space: nowrap;
   transition: background 0.35s var(--l-ease);
 }
+
 .kx-btn-sm:hover {
   background: var(--l-btn-h);
 }
+
 .kx-btn-sm .kx-ar-sm {
   flex: none;
   width: 26px;
   height: 26px;
   border-radius: 999px;
   background: var(--l-volt);
-  color: var(--l-ink);
+  color: #FFFFFF;
   display: grid;
   place-items: center;
   transition: transform 0.45s var(--l-ease);
 }
+
 .kx-btn-sm:hover .kx-ar-sm {
   transform: translateX(3px);
 }
@@ -245,6 +292,7 @@
   white-space: nowrap;
   transition: border-color 0.35s var(--l-ease), background 0.35s var(--l-ease);
 }
+
 .kx-btn-outline:hover {
   border-color: var(--l-bh);
   background: #FFFFFF;
@@ -270,20 +318,23 @@
   white-space: nowrap;
   transition: background 0.35s var(--l-ease), transform 0.25s var(--l-ease);
 }
+
 .kx-btn-white:hover {
   background: #F0EFEA;
 }
+
 .kx-btn-white .kx-ar {
   flex: none;
   width: 40px;
   height: 40px;
   border-radius: 999px;
   background: var(--l-volt);
-  color: #121212;
+  color: #FFFFFF;
   display: grid;
   place-items: center;
   transition: transform 0.45s var(--l-ease);
 }
+
 .kx-btn-white:hover .kx-ar {
   transform: translateX(3px);
 }
@@ -307,9 +358,38 @@
   white-space: nowrap;
   transition: border-color 0.35s var(--l-ease), background 0.35s var(--l-ease);
 }
+
 .kx-btn-outline-dark:hover {
   border-color: rgba(255, 255, 255, 0.55);
   background: rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 639px) {
+  .kx-btn,
+  .kx-btn-white,
+  .kx-btn-outline,
+  .kx-btn-outline-dark {
+    height: 46px;
+    max-width: 100%;
+    font-size: 14px;
+    white-space: normal;
+    text-align: left;
+    line-height: 1.25;
+  }
+  .kx-btn,
+  .kx-btn-white {
+    padding: 0 5px 0 18px;
+    gap: 10px;
+  }
+  .kx-btn .kx-ar,
+  .kx-btn-white .kx-ar {
+    width: 36px;
+    height: 36px;
+  }
+  .kx-btn-outline,
+  .kx-btn-outline-dark {
+    padding: 0 16px;
+  }
 }
 
 /* 3D Strip Mask & Marquee */
@@ -317,14 +397,30 @@
   -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
+
 .kx-marquee-track {
   display: flex;
   gap: 20px;
   width: max-content;
   animation: kx-marquee 42s linear infinite;
 }
+
 .kx-marquee-track:hover {
   animation-play-state: paused;
+}
+
+@keyframes kx-page-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.kx-page-enter {
+  animation: kx-page-fade 0.2s var(--l-ease);
 }
 
 /* Footer Giant Watermark */
@@ -345,13 +441,16 @@
 ::-webkit-scrollbar {
   width: 7px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--l-canvas);
 }
+
 ::-webkit-scrollbar-thumb {
   background: rgba(18, 18, 18, 0.18);
   border-radius: 9999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(18, 18, 18, 0.35);
 }

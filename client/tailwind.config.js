@@ -15,7 +15,7 @@ export default {
           ink2: '#3A3A36',
           mute: '#66665F',
           sub: '#6F6F68',
-          volt: '#D4FF00',
+          brand: '#7C3AED',
           foot: '#0E0E0F',
           footInk: '#A8A8A0',
           footHi: '#E6E6E0',

@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight, Phone, Mail } from 'lucide-react';
 import HeroBackdrop from './HeroBackdrop';
 
-export default function Hero({ onOpenAudit }) {
+export default function Hero({ onOpenAudit, onNavigate }) {
   const showcaseCards = [
     {
       title: "SEO & Organic Growth",
@@ -26,7 +26,7 @@ export default function Hero({ onOpenAudit }) {
       metric: "<0.5s",
       sub: "Core Web Vitals Speed & Conversion UX",
       image: "/assets/images/6.png",
-      href: "#svc-webdev",
+      href: "/design-development",
     },
     {
       title: "Dedicated Growth Team",
@@ -63,23 +63,23 @@ export default function Hero({ onOpenAudit }) {
           {/* Animated Top Eyebrow Chip */}
           <a
             href="#services"
-            className="inline-flex items-center gap-2.5 h-[34px] pl-2 pr-1.5 rounded-full border border-white/20 hover:border-white/40 bg-white/[0.07] backdrop-blur-md text-[13px] font-medium text-[#E6E6E0] text-decoration-none transition-colors group"
+            className="inline-flex items-center gap-2 sm:gap-2.5 min-h-[34px] py-1.5 sm:py-0 px-2.5 sm:pl-2 sm:pr-1.5 rounded-full border border-white/20 hover:border-white/40 bg-white/[0.07] backdrop-blur-md text-[11.5px] sm:text-[13px] font-medium text-[#E6E6E0] text-decoration-none transition-colors group max-w-full"
           >
-            <span className="klk-dots" aria-hidden="true">
+            <span className="klk-dots shrink-0" aria-hidden="true">
               <i />
               <i />
               <i />
             </span>
-            <span>
+            <span className="text-left sm:text-center">
               Digital marketing focused on <b className="font-semibold text-white">measurable results</b>
             </span>
-            <span className="w-[22px] h-[22px] rounded-full bg-[#D4FF00] text-[#121212] grid place-items-center group-hover:translate-x-0.5 transition-transform">
+            <span className="w-[22px] h-[22px] rounded-full bg-[#7C3AED] text-white grid place-items-center shrink-0 group-hover:translate-x-0.5 transition-transform">
               <ArrowRight className="w-3 h-3" />
             </span>
           </a>
 
           {/* Editorial Serif Headline with Bright Luminous Gradient Shimmer */}
-          <h1 className="font-serif font-normal text-[clamp(42px,6vw,78px)] leading-[1.03] tracking-[-0.025em] text-white mt-5 mb-0 max-w-[14.5em]">
+          <h1 className="font-serif font-normal text-[clamp(32px,6vw,78px)] leading-[1.06] sm:leading-[1.03] tracking-[-0.025em] text-white mt-5 mb-0 max-w-[14.5em]">
             Digital Marketing Focused on{' '}
             <em className="kx-hero-shine-dark not-italic inline-block">Measurable Growth</em>
           </h1>
@@ -97,7 +97,7 @@ export default function Hero({ onOpenAudit }) {
             </span>
             <span className="w-4 sm:w-9 h-[1px] bg-white/20" aria-hidden="true" />
             <span className="inline-flex items-center gap-2 font-sans text-[14px] sm:text-[15px] font-medium text-white">
-              <i className="not-italic font-mono text-[12px] bg-[#D4FF00] text-[#121212] px-1.5 py-0.5 rounded-[4px] font-semibold">
+              <i className="not-italic font-mono text-[12px] bg-[#7C3AED] text-white px-1.5 py-0.5 rounded-[4px] font-semibold">
                 03
               </i>
               <span>Real Business Leads</span>
@@ -110,8 +110,8 @@ export default function Hero({ onOpenAudit }) {
             <span className="inline-flex items-center gap-1 align-middle mx-1">
               <span title="Google Search & Ads" className="w-[22px] h-[22px] rounded-[6px] bg-white inline-grid place-items-center text-[11px] font-bold text-[#4285F4]">G</span>
               <span title="Meta Ads & Instagram" className="w-[22px] h-[22px] rounded-[6px] bg-[#0668E1] inline-grid place-items-center text-[10px] font-bold text-white">M</span>
-              <span title="ChatGPT & GEO Search" className="w-[22px] h-[22px] rounded-[6px] bg-[#10A37F] inline-grid place-items-center text-[10px] font-bold text-white">AI</span>
-              <span title="WordPress & Custom Web" className="w-[22px] h-[22px] rounded-[6px] bg-[#D4FF00] inline-grid place-items-center text-[10px] font-bold text-[#121212]">W</span>
+              <span title="ChatGPT & GEO Search" className="w-[22px] h-[22px] rounded-[6px] bg-[#7C3AED] inline-grid place-items-center text-[10px] font-bold text-white">AI</span>
+              <span title="WordPress & Custom Web" className="w-[22px] h-[22px] rounded-[6px] bg-[#7C3AED] inline-grid place-items-center text-[10px] font-bold text-white">W</span>
             </span>{' '}
             bring in qualified traffic with Google &amp; Meta Ads, and build websites designed to turn visitors into enquiries and sales.
           </p>
@@ -130,7 +130,7 @@ export default function Hero({ onOpenAudit }) {
             </button>
 
             <a href="#audit-form" className="kx-btn-outline-dark w-full sm:w-auto justify-center">
-              <span className="w-5 h-5 rounded-[5px] bg-[#D4FF00] text-[#121212] font-serif text-[13px] font-bold grid place-items-center">
+              <span className="w-5 h-5 rounded-[5px] bg-[#7C3AED] text-white font-serif text-[13px] font-bold grid place-items-center">
                 D
               </span>
               <span>Book a Strategy Call</span>
@@ -144,27 +144,27 @@ export default function Hero({ onOpenAudit }) {
             </span>
             <span className="hidden sm:inline">·</span>
             <a href="tel:+1234567890" className="inline-flex items-center gap-1 text-white font-medium text-decoration-none hover:underline">
-              <Phone className="w-3 h-3 text-[#D4FF00]" /> +1 (234) 567-890
+              <Phone className="w-3 h-3 text-[#F472B6]" /> +1 (234) 567-890
             </a>
             <span className="hidden sm:inline">·</span>
             <a href="mailto:hello@digitomedia.com" className="inline-flex items-center gap-1 text-white font-medium text-decoration-none hover:underline">
-              <Mail className="w-3 h-3 text-[#D4FF00]" /> hello@digitomedia.com
+              <Mail className="w-3 h-3 text-[#60A5FA]" /> hello@digitomedia.com
             </a>
           </div>
 
           {/* Social Proof Strip with Overlapping Client Faces */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-[14px] text-[#A8A8A0]">
             <span className="flex items-center" aria-hidden="true">
-              <span className="w-[30px] h-[30px] rounded-full border-2 border-[#0E0E0F] bg-[#D4FF00] text-[#121212] font-mono text-[10px] font-bold grid place-items-center">AR</span>
-              <span className="w-[30px] h-[30px] rounded-full border-2 border-[#0E0E0F] bg-[#4338CA] text-white font-mono text-[10px] font-bold grid place-items-center -ml-2">PS</span>
-              <span className="w-[30px] h-[30px] rounded-full border-2 border-[#0E0E0F] bg-[#0E9F6E] text-white font-mono text-[10px] font-bold grid place-items-center -ml-2">DV</span>
+              <span className="w-[30px] h-[30px] rounded-full border-2 border-[#0E0E0F] bg-[#F97316] text-white font-mono text-[10px] font-bold grid place-items-center">AR</span>
+              <span className="w-[30px] h-[30px] rounded-full border-2 border-[#0E0E0F] bg-[#C026D3] text-white font-mono text-[10px] font-bold grid place-items-center -ml-2">PS</span>
+              <span className="w-[30px] h-[30px] rounded-full border-2 border-[#0E0E0F] bg-[#2563EB] text-white font-mono text-[10px] font-bold grid place-items-center -ml-2">DV</span>
               <span className="w-[30px] h-[30px] rounded-full border-2 border-[#0E0E0F] bg-[#2A2A2C] text-white font-mono text-[10px] font-bold grid place-items-center -ml-2">+</span>
             </span>
             <span>
               <b className="font-semibold text-white">500+ campaigns</b> managed across SEO, Paid Ads &amp; GEO ·{' '}
               <a
                 href="#case-studies"
-                className="font-medium text-white border-b border-white/30 hover:border-[#D4FF00] hover:text-[#D4FF00] transition-colors text-decoration-none pb-[1px]"
+                className="font-medium text-white border-b border-white/30 hover:border-[#C084FC] hover:text-[#C084FC] transition-colors text-decoration-none pb-[1px]"
               >
                 See verified results →
               </a>
@@ -180,10 +180,16 @@ export default function Hero({ onOpenAudit }) {
             <a
               key={idx}
               href={card.href}
-              className="w-[320px] sm:w-[390px] flex-none rounded-[16px] bg-white border border-white/20 hover:border-[#D4FF00] transition-colors overflow-hidden text-decoration-none group"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate(card.href);
+                }
+              }}
+              className="w-[270px] sm:w-[390px] flex-none rounded-[16px] bg-white border border-white/20 hover:border-[#C084FC] transition-colors overflow-hidden text-decoration-none group"
             >
               {/* Image Window */}
-              <div className="h-[190px] bg-[#161618] border-b border-[rgba(18,18,18,0.08)] overflow-hidden relative">
+              <div className="h-[152px] sm:h-[190px] bg-[#161618] border-b border-[rgba(18,18,18,0.08)] overflow-hidden relative">
                 <img
                   src={card.image}
                   alt={card.title}
@@ -192,7 +198,7 @@ export default function Hero({ onOpenAudit }) {
                     e.target.style.display = 'none';
                   }}
                 />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-[6px] bg-[#121212]/90 text-[#D4FF00] font-mono text-[10px] tracking-[0.06em] uppercase">
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-[6px] bg-[#121212]/90 text-[#E9D5FF] border border-white/15 font-mono text-[10px] tracking-[0.06em] uppercase">
                   {card.tag}
                 </span>
               </div>
@@ -222,16 +228,16 @@ export default function Hero({ onOpenAudit }) {
           <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A8A83] shrink-0">
             CERTIFIED &amp; ACCREDITED BY
           </span>
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-6 sm:gap-10">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-10">
             {partnerBadges.map((badge, i) => (
               <div
                 key={i}
-                className="px-3 py-1.5 rounded-[10px] bg-white border border-white/15 flex items-center justify-center"
+                className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-[10px] bg-white border border-white/15 flex items-center justify-center"
               >
                 <img
                   src={badge.src}
                   alt={badge.name}
-                  className="h-7 sm:h-8 w-auto object-contain"
+                  className="h-6 sm:h-8 w-auto object-contain"
                   onError={(e) => {
                     e.target.style.display = 'none';
                   }}

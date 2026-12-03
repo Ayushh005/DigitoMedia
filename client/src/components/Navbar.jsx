@@ -153,23 +153,21 @@ export default function Navbar({ onNavigate, currentPath, onOpenContact }) {
                   href={cat.href}
                   onMouseEnter={() => setActiveCatId(cat.id)}
                   onClick={(e) => handleLinkClick(e, cat.href)}
-                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-[10px] font-sans text-[13.5px] font-semibold transition-colors text-decoration-none ${
-                    isCurrentRoute
-                      ? 'bg-[#121212] text-[#D4FF00]'
-                      : isActive
+                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-[10px] font-sans text-[13.5px] font-semibold transition-colors text-decoration-none ${isCurrentRoute
+                    ? 'bg-[#121212] text-white'
+                    : isActive
                       ? 'bg-[#F0EFEA] text-[#121212]'
                       : 'text-[#3A3A36] hover:bg-[#F8F8F6] hover:text-[#121212]'
-                  }`}
+                    }`}
                 >
                   <span>{cat.label}</span>
                   <ChevronRight
-                    className={`w-3.5 h-3.5 ${
-                      isCurrentRoute
-                        ? 'text-[#D4FF00]'
-                        : isActive
+                    className={`w-3.5 h-3.5 ${isCurrentRoute
+                      ? 'text-[#F472B6]'
+                      : isActive
                         ? 'text-[#121212]'
                         : 'text-[#6F6F68]'
-                    }`}
+                      }`}
                   />
                 </a>
               );
@@ -199,7 +197,7 @@ export default function Navbar({ onNavigate, currentPath, onOpenContact }) {
             <a
               href={activeCat.href}
               onClick={(e) => handleLinkClick(e, activeCat.href)}
-              className="mt-3 mx-2 px-3 py-2 rounded-[10px] bg-[#121212] text-[#D4FF00] font-mono text-[11px] font-semibold text-center text-decoration-none hover:bg-black transition-colors"
+              className="mt-3 mx-2 px-3 py-2 rounded-[10px] bg-[#7C3AED] text-white font-mono text-[11px] font-semibold text-center text-decoration-none hover:bg-[#6D28D9] transition-colors"
             >
               Explore {activeCat.label} →
             </a>
@@ -214,7 +212,7 @@ export default function Navbar({ onNavigate, currentPath, onOpenContact }) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[rgba(18,18,18,0.07)] bg-[#F8F8F6]/85 backdrop-blur-md">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-4 relative">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-[60px] sm:h-[68px] flex items-center justify-between gap-3 sm:gap-4 relative">
         {/* Brand Logo -> Home */}
         <a
           href="/"
@@ -244,17 +242,15 @@ export default function Navbar({ onNavigate, currentPath, onOpenContact }) {
             <button
               type="button"
               onClick={() => setOpenDropdown(openDropdown === 'dm' ? null : 'dm')}
-              className={`inline-flex items-center gap-1 font-sans text-[13.5px] font-medium py-1.5 bg-transparent border-0 cursor-pointer transition-colors whitespace-nowrap ${
-                openDropdown === 'dm' || isDmScreenActive
-                  ? 'text-[#121212] font-semibold'
-                  : 'text-[#3A3A36] hover:text-[#121212]'
-              }`}
+              className={`inline-flex items-center gap-1 font-sans text-[13.5px] font-medium py-1.5 bg-transparent border-0 cursor-pointer transition-colors whitespace-nowrap ${openDropdown === 'dm' || isDmScreenActive
+                ? 'text-[#121212] font-semibold'
+                : 'text-[#3A3A36] hover:text-[#121212]'
+                }`}
             >
               <span>Digital Marketing</span>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-[#66665F] transition-transform duration-200 ${
-                  openDropdown === 'dm' ? 'rotate-180 text-[#121212]' : ''
-                }`}
+                className={`w-3.5 h-3.5 text-[#66665F] transition-transform duration-200 ${openDropdown === 'dm' ? 'rotate-180 text-[#121212]' : ''
+                  }`}
               />
             </button>
 
@@ -264,9 +260,9 @@ export default function Navbar({ onNavigate, currentPath, onOpenContact }) {
 
           {/* 2. Design & Development */}
           <a
-            href="/#svc-webdev"
-            onClick={(e) => handleLinkClick(e, '/#svc-webdev')}
-            className={linkClass}
+            href="/design-development"
+            onClick={(e) => handleLinkClick(e, '/design-development')}
+            className={`${linkClass} ${currentPath === '/design-development' ? 'text-[#121212] font-semibold' : ''}`}
           >
             Design &amp; Development
           </a>
@@ -280,17 +276,15 @@ export default function Navbar({ onNavigate, currentPath, onOpenContact }) {
             <button
               type="button"
               onClick={() => setOpenDropdown(openDropdown === 'wl' ? null : 'wl')}
-              className={`inline-flex items-center gap-1 font-sans text-[13.5px] font-medium py-1.5 bg-transparent border-0 cursor-pointer transition-colors whitespace-nowrap ${
-                openDropdown === 'wl' || isWlScreenActive
-                  ? 'text-[#121212] font-semibold'
-                  : 'text-[#3A3A36] hover:text-[#121212]'
-              }`}
+              className={`inline-flex items-center gap-1 font-sans text-[13.5px] font-medium py-1.5 bg-transparent border-0 cursor-pointer transition-colors whitespace-nowrap ${openDropdown === 'wl' || isWlScreenActive
+                ? 'text-[#121212] font-semibold'
+                : 'text-[#3A3A36] hover:text-[#121212]'
+                }`}
             >
               <span>White Label</span>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-[#66665F] transition-transform duration-200 ${
-                  openDropdown === 'wl' ? 'rotate-180 text-[#121212]' : ''
-                }`}
+                className={`w-3.5 h-3.5 text-[#66665F] transition-transform duration-200 ${openDropdown === 'wl' ? 'rotate-180 text-[#121212]' : ''
+                  }`}
               />
             </button>
 
@@ -309,20 +303,20 @@ export default function Navbar({ onNavigate, currentPath, onOpenContact }) {
 
           {/* 5. Training & Internship */}
           <a
-            href="/#audit-form"
-            onClick={handleContactAction}
-            className={linkClass}
+            href="/training-internship"
+            onClick={(e) => handleLinkClick(e, '/training-internship')}
+            className={`${linkClass} ${currentPath === '/training-internship' ? 'text-[#121212] font-semibold' : ''}`}
           >
             Training &amp; Internship
           </a>
         </nav>
 
         {/* Right Action Area -> Contact Us Pill Button */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <a
             href="/#audit-form"
             onClick={handleContactAction}
-            className="kx-btn-sm"
+            className="hidden sm:inline-flex kx-btn-sm"
           >
             <span>Contact Us</span>
             <span className="kx-ar-sm" aria-hidden="true">
@@ -334,7 +328,7 @@ export default function Navbar({ onNavigate, currentPath, onOpenContact }) {
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Menu"
-            className="lg:hidden w-[34px] h-[34px] rounded-full border border-[rgba(18,18,18,0.12)] bg-transparent text-[#121212] grid place-items-center cursor-pointer"
+            className="lg:hidden w-[38px] h-[38px] rounded-full border border-[rgba(18,18,18,0.14)] bg-white text-[#121212] grid place-items-center cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -362,25 +356,40 @@ export default function Navbar({ onNavigate, currentPath, onOpenContact }) {
               <ChevronDown className={`w-4 h-4 transition-transform ${mobileSubmenu === 'dm' ? 'rotate-180' : ''}`} />
             </button>
             {mobileSubmenu === 'dm' && (
-              <div className="pl-3 pt-1 pb-2 space-y-1.5">
+              <div className="pl-3 pt-1 pb-2 space-y-2">
                 {digitalMarketingCategories.map((cat) => (
-                  <a
-                    key={cat.id}
-                    href={cat.href}
-                    onClick={(e) => handleLinkClick(e, cat.href)}
-                    className="block py-1 text-[13.5px] font-medium text-[#3A3A36] text-decoration-none"
-                  >
-                    {cat.label} →
-                  </a>
+                  <div key={cat.id} className="space-y-1">
+                    <a
+                      href={cat.href}
+                      onClick={(e) => handleLinkClick(e, cat.href)}
+                      className="block py-1.5 text-[14px] font-semibold text-[#121212] text-decoration-none"
+                    >
+                      {cat.label} →
+                    </a>
+                    <div className="flex flex-wrap gap-1.5 pl-2">
+                      {cat.items.map((sub, sIdx) => (
+                        <a
+                          key={sIdx}
+                          href={sub.href}
+                          onClick={(e) => handleLinkClick(e, sub.href)}
+                          className="px-2.5 py-1 rounded-full bg-white border border-[rgba(18,18,18,0.1)] text-[11.5px] font-medium text-[#3A3A36] text-decoration-none"
+                        >
+                          {sub.label.split('(')[0].trim()}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             )}
           </div>
 
           <a
-            href="/#svc-webdev"
-            onClick={(e) => handleLinkClick(e, '/#svc-webdev')}
-            className="block py-2 text-[15px] font-medium text-[#121212] border-b border-[rgba(18,18,18,0.07)] text-decoration-none"
+            href="/design-development"
+            onClick={(e) => handleLinkClick(e, '/design-development')}
+            className={`block py-2 text-[15px] font-medium border-b border-[rgba(18,18,18,0.07)] text-decoration-none ${
+              currentPath === '/design-development' ? 'text-[#7C3AED] font-semibold' : 'text-[#121212]'
+            }`}
           >
             Design &amp; Development
           </a>
@@ -395,16 +404,29 @@ export default function Navbar({ onNavigate, currentPath, onOpenContact }) {
               <ChevronDown className={`w-4 h-4 transition-transform ${mobileSubmenu === 'wl' ? 'rotate-180' : ''}`} />
             </button>
             {mobileSubmenu === 'wl' && (
-              <div className="pl-3 pt-1 pb-2 space-y-1.5">
+              <div className="pl-3 pt-1 pb-2 space-y-2">
                 {whiteLabelCategories.map((cat) => (
-                  <a
-                    key={cat.id}
-                    href={cat.href}
-                    onClick={(e) => handleLinkClick(e, cat.href)}
-                    className="block py-1 text-[13.5px] font-medium text-[#3A3A36] text-decoration-none"
-                  >
-                    {cat.label} →
-                  </a>
+                  <div key={cat.id} className="space-y-1">
+                    <a
+                      href={cat.href}
+                      onClick={(e) => handleLinkClick(e, cat.href)}
+                      className="block py-1.5 text-[14px] font-semibold text-[#121212] text-decoration-none"
+                    >
+                      {cat.label} →
+                    </a>
+                    <div className="flex flex-wrap gap-1.5 pl-2">
+                      {cat.items.map((sub, sIdx) => (
+                        <a
+                          key={sIdx}
+                          href={sub.href}
+                          onClick={(e) => handleLinkClick(e, sub.href)}
+                          className="px-2.5 py-1 rounded-full bg-white border border-[rgba(18,18,18,0.1)] text-[11.5px] font-medium text-[#3A3A36] text-decoration-none"
+                        >
+                          {sub.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             )}
@@ -418,9 +440,11 @@ export default function Navbar({ onNavigate, currentPath, onOpenContact }) {
             Packages
           </a>
           <a
-            href="/#audit-form"
-            onClick={handleContactAction}
-            className="block py-2 text-[15px] font-medium text-[#121212] border-b border-[rgba(18,18,18,0.07)] text-decoration-none"
+            href="/training-internship"
+            onClick={(e) => handleLinkClick(e, '/training-internship')}
+            className={`block py-2 text-[15px] font-medium border-b border-[rgba(18,18,18,0.07)] text-decoration-none ${
+              currentPath === '/training-internship' ? 'text-[#7C3AED] font-semibold' : 'text-[#121212]'
+            }`}
           >
             Training &amp; Internship
           </a>

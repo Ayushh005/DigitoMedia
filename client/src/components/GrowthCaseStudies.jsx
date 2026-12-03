@@ -22,22 +22,22 @@ export default function GrowthCaseStudies() {
         {/* KudexaOS Twin Comparison Cards: Before SEO vs After DigitoMedia SEO */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-[1040px] mx-auto mb-16">
           {/* Card 1: Before SEO */}
-          <div className="bg-white rounded-[24px] border border-[rgba(18,18,18,0.12)] p-7 sm:p-8 flex flex-col justify-between">
+          <div className="bg-white rounded-[24px] border border-[rgba(18,18,18,0.12)] p-5 sm:p-8 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-sans text-[18px] font-semibold text-[#121212]">
                   Before SEO
                 </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#66665F] border border-[rgba(18,18,18,0.12)] rounded-[6px] px-2.5 py-1">
+                <span className="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.06em] text-[#66665F] border border-[rgba(18,18,18,0.12)] rounded-[6px] px-2.5 py-1">
                   TRADITIONAL BASELINE
                 </span>
               </div>
 
-              <div className="flex items-baseline gap-2.5 mt-4">
-                <b className="font-serif font-normal text-[48px] sm:text-[54px] leading-none tracking-[-0.02em] text-[#6F6F68]">
+              <div className="flex items-baseline gap-2.5 mt-4 flex-wrap">
+                <b className="font-serif font-normal text-[40px] sm:text-[54px] leading-none tracking-[-0.02em] text-[#6F6F68]">
                   1,200
                 </b>
-                <span className="font-sans text-[15px] text-[#66665F]">visitors / month</span>
+                <span className="font-sans text-[14px] sm:text-[15px] text-[#66665F]">visitors / month</span>
               </div>
               <p className="font-sans text-[13.5px] text-[#66665F] mt-2 mb-0">
                 Stagnant organic visibility and high dependence on rising ad spend.
@@ -75,25 +75,24 @@ export default function GrowthCaseStudies() {
             </div>
           </div>
 
-          {/* Card 2: After DigitoMedia SEO (Highlighted with Black Border & Volt Tag) */}
-          <div className="relative bg-white rounded-[24px] border-2 border-[#121212] p-7 sm:p-8 flex flex-col justify-between">
-            <span className="absolute top-6 right-7 bg-[#D4FF00] text-[#121212] font-mono text-[11px] font-semibold uppercase tracking-[0.06em] rounded-[6px] px-2.5 py-1">
-              +240% GROWTH
-            </span>
-
+          {/* Card 2: After DigitoMedia SEO (Highlighted with Black Border & Violet Tag) */}
+          <div className="relative bg-white rounded-[24px] border-2 border-[#121212] p-5 sm:p-8 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-sans text-[18px] font-semibold text-[#121212]">
                   After SEO
                 </span>
+                <span className="bg-[#7C3AED] text-white font-mono text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.06em] rounded-[6px] px-2.5 py-1">
+                  +240% GROWTH
+                </span>
               </div>
 
-              <div className="flex items-baseline gap-2.5 mt-4">
-                <s className="font-serif font-normal text-[22px] text-[#6F6F68]">1,200</s>
-                <b className="font-serif font-normal text-[48px] sm:text-[54px] leading-none tracking-[-0.02em] text-[#121212]">
+              <div className="flex items-baseline gap-2.5 mt-4 flex-wrap">
+                <s className="font-serif font-normal text-[20px] sm:text-[22px] text-[#6F6F68]">1,200</s>
+                <b className="font-serif font-normal text-[40px] sm:text-[54px] leading-none tracking-[-0.02em] text-[#121212]">
                   20,400+
                 </b>
-                <span className="font-sans text-[15px] text-[#66665F]">visitors / month</span>
+                <span className="font-sans text-[14px] sm:text-[15px] text-[#66665F]">visitors / month</span>
               </div>
               <p className="font-sans text-[13.5px] text-[#3A3A36] mt-2 mb-0">
                 Steady non-branded visitors within 90 days from Google &amp; AI search.

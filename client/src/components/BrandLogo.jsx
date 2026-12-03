@@ -9,14 +9,14 @@ export default function BrandLogo({ dark = false }) {
       <img
         src="/assets/images/client-logo-icon.png"
         alt="DigitoMedia Logo"
-        className="h-[30px] sm:h-[32px] w-auto object-contain shrink-0 block"
+        className="h-[28px] sm:h-[32px] w-auto object-contain shrink-0 block"
         onError={(e) => {
           e.target.src = '/assets/images/logo2.png';
         }}
       />
 
       <span
-        className="font-serif text-[23px] sm:text-[24px] font-medium tracking-[-0.02em] leading-none translate-y-[2px] inline-block"
+        className="font-serif text-[20px] sm:text-[24px] font-medium tracking-[-0.02em] leading-none translate-y-[2px] inline-block"
         style={{ color: titleColor }}
       >
         DigitoMedia

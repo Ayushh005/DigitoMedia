@@ -56,14 +56,14 @@ export default function Testimonials() {
           {testimonials.map((t, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-[20px] border border-[rgba(18,18,18,0.12)] hover:border-[rgba(18,18,18,0.3)] transition-colors p-7 sm:p-8 flex flex-col justify-between"
+              className="bg-white rounded-[20px] border border-[rgba(18,18,18,0.12)] hover:border-[rgba(18,18,18,0.3)] transition-colors p-5 sm:p-8 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-5">
                   <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6F68]">
                     CASE 0{idx + 1}
                   </span>
-                  <span className="px-2 py-0.5 rounded-[5px] bg-[#D4FF00] text-[#121212] font-mono text-[10.5px] font-semibold">
+                  <span className="px-2 py-0.5 rounded-[5px] bg-[#7C3AED] text-white font-mono text-[10.5px] font-semibold">
                     VERIFIED
                   </span>
                 </div>
@@ -90,7 +90,7 @@ export default function Testimonials() {
 
                 {/* Author */}
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-[#121212] text-[#D4FF00] font-mono text-[12px] font-semibold grid place-items-center shrink-0">
+                  <div className="w-9 h-9 rounded-full bg-[#7C3AED] text-white font-mono text-[12px] font-semibold grid place-items-center shrink-0">
                     {t.author
                       .split(' ')
                       .map((n) => n[0])

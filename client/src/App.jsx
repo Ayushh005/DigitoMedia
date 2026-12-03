@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
@@ -13,6 +13,7 @@ import AuditLeadForm from './components/AuditLeadForm';
 import InsightsBlog from './components/InsightsBlog';
 import Footer from './components/Footer';
 import CategoryScreen from './components/CategoryScreen';
+import TrainingComingSoon from './components/TrainingComingSoon';
 import { allCategoryScreens } from './data/digitalMarketingScreens';
 import { X, ArrowRight, MessageCircle, AlertTriangle } from 'lucide-react';
 
@@ -41,36 +42,51 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  useLayoutEffect(() => {
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+  }, [currentPath]);
+
   const navigate = (to) => {
     if (to.startsWith('#')) {
       const hashId = to.slice(1);
       setCurrentHash(hashId);
       const targetEl = document.getElementById(hashId);
-      targetEl?.scrollIntoView({ behavior: 'smooth' });
+      targetEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
 
     const [rawPath, hash] = to.split('#');
     const cleanPath = (rawPath || '/').replace(/\/+$/, '') || '/';
+    const isRouteChange = cleanPath !== currentPath;
     setCurrentHash(hash || '');
 
-    if (cleanPath !== currentPath) {
+    if (isRouteChange) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       window.history.pushState({}, '', to);
       setCurrentPath(cleanPath);
     } else if (hash) {
       window.history.replaceState({}, '', to);
     }
 
-    setTimeout(() => {
-      if (hash) {
+    if (hash) {
+      setTimeout(() => {
         const el = document.getElementById(hash);
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          return;
+          el.scrollIntoView({
+            behavior: isRouteChange ? 'instant' : 'smooth',
+            block: 'center',
+          });
         }
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, 60);
+      }, isRouteChange ? 0 : 40);
+    } else {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: isRouteChange ? 'instant' : 'smooth',
+      });
+    }
   };
 
   const activeScreen = allCategoryScreens[currentPath];
@@ -97,18 +113,23 @@ export default function App() {
       />
 
       {/* Main Content Flow: Dedicated Screen OR Home Overview */}
-      <main className="w-full relative">
-        {activeScreen ? (
+      <main key={currentPath} className="w-full relative kx-page-enter">
+        {currentPath === '/training-internship' ? (
+          <TrainingComingSoon
+            onNavigate={navigate}
+            onOpenContact={() => setContactModalOpen(true)}
+          />
+        ) : activeScreen ? (
           <CategoryScreen
             key={activeScreen.path}
             screen={activeScreen}
-            activeSectionId={currentHash}
             onNavigate={navigate}
             onOpenContact={() => setContactModalOpen(true)}
           />
         ) : (
           <>
             <Hero
+              onNavigate={navigate}
               onOpenAudit={() => {
                 setAuditModalOpen(true);
                 setAuditDone(false);
@@ -206,7 +227,7 @@ export default function App() {
                 {/* Goal Selector Box */}
                 <div className="bg-white border border-[rgba(18,18,18,0.12)] rounded-[18px] p-4 space-y-3.5">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-6 h-6 rounded-[7px] bg-[#121212] text-[#D4FF00] font-serif text-[13px] grid place-items-center shrink-0">
+                    <span className="w-6 h-6 rounded-[7px] bg-[#7C3AED] text-white font-serif text-[13px] grid place-items-center shrink-0">
                       D
                     </span>
                     <span className="font-sans text-[14px] font-medium text-[#121212]">
@@ -221,11 +242,10 @@ export default function App() {
                         key={g}
                         type="button"
                         onClick={() => setSelectedGoal(g)}
-                        className={`px-3 py-1.5 rounded-full font-sans text-[12.5px] font-medium border cursor-pointer transition-colors ${
-                          selectedGoal === g
-                            ? 'bg-[#121212] text-[#D4FF00] border-[#121212]'
-                            : 'bg-white text-[#3A3A36] border-[rgba(18,18,18,0.12)] hover:border-[rgba(18,18,18,0.32)]'
-                        }`}
+                        className={`px-3 py-1.5 rounded-full font-sans text-[12.5px] font-medium border cursor-pointer transition-colors ${selectedGoal === g
+                          ? 'bg-[#7C3AED] text-white border-[#7C3AED]'
+                          : 'bg-white text-[#3A3A36] border-[rgba(18,18,18,0.12)] hover:border-[rgba(18,18,18,0.32)]'
+                          }`}
                       >
                         {g}
                       </button>
@@ -245,7 +265,7 @@ export default function App() {
                     <button
                       type="submit"
                       disabled={auditScanning || !modalUrl}
-                      className="w-9 h-9 rounded-full bg-[#121212] text-[#D4FF00] grid place-items-center border-0 cursor-pointer shrink-0 disabled:opacity-40"
+                      className="w-9 h-9 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white grid place-items-center border-0 cursor-pointer shrink-0 disabled:opacity-40"
                     >
                       <ArrowRight className="w-4 h-4" />
                     </button>
@@ -259,7 +279,7 @@ export default function App() {
                       <span>82%</span>
                     </div>
                     <div className="w-full h-1.5 bg-[#F0EFEA] rounded-full overflow-hidden">
-                      <div className="h-1.5 bg-[#121212] w-4/5 animate-pulse rounded-full" />
+                      <div className="h-1.5 bg-[#7C3AED] w-4/5 animate-pulse rounded-full" />
                     </div>
                   </div>
                 )}
@@ -270,7 +290,7 @@ export default function App() {
                       <span className="font-sans text-[13px] font-semibold text-[#121212] truncate max-w-[200px]">
                         {modalUrl}
                       </span>
-                      <span className="px-2 py-0.5 rounded-[5px] bg-[#D4FF00] text-[#121212] font-mono text-[11px] font-semibold">
+                      <span className="px-2 py-0.5 rounded-[5px] bg-[#7C3AED] text-white font-mono text-[11px] font-semibold">
                         SCORE: 68/100
                       </span>
                     </div>
@@ -337,7 +357,7 @@ export default function App() {
 
               <ol className="list-none p-0 m-0 space-y-2.5">
                 <li className="flex items-start gap-3 p-3 rounded-[12px] bg-white border border-[rgba(18,18,18,0.1)]">
-                  <i className="w-6 h-6 rounded-full bg-[#121212] text-[#D4FF00] font-mono text-[11px] font-bold not-italic grid place-items-center shrink-0">
+                  <i className="w-6 h-6 rounded-full bg-[#7C3AED] text-white font-mono text-[11px] font-bold not-italic grid place-items-center shrink-0">
                     1
                   </i>
                   <div>
@@ -401,10 +421,10 @@ export default function App() {
         href="https://wa.me/1234567890?text=Hello%20DigitoMedia,%20I%20would%20like%20to%20discuss%20scaling%20our%20growth"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-5 right-5 h-12 px-4 rounded-full bg-[#121212] text-white border border-[rgba(255,255,255,0.16)] inline-flex items-center gap-2.5 z-40 text-decoration-none hover:bg-black transition-colors"
+        className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 w-11 h-11 sm:w-auto sm:h-12 px-0 sm:px-4 rounded-full bg-[#121212] text-white border border-[rgba(255,255,255,0.16)] inline-flex items-center justify-center gap-2.5 z-40 text-decoration-none hover:bg-black transition-colors shadow-lg"
         title="Chat with DigitoMedia Strategist on WhatsApp"
       >
-        <MessageCircle className="w-4 h-4 text-[#D4FF00]" />
+        <MessageCircle className="w-4 h-4 text-[#F472B6]" />
         <span className="font-sans text-[13px] font-medium hidden sm:inline">Ask DigitoMedia</span>
       </a>
     </div>

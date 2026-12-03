@@ -54,18 +54,18 @@ export default function InsightsBlog() {
           {/* Featured Post Card */}
           <div className="lg:col-span-7 rounded-[20px] bg-white border border-[rgba(18,18,18,0.12)] hover:border-[rgba(18,18,18,0.3)] transition-colors overflow-hidden flex flex-col justify-between">
             <div>
-              <div className="h-[240px] sm:h-[260px] bg-[#F0EFEA] border-b border-[rgba(18,18,18,0.08)] overflow-hidden relative">
+              <div className="h-[200px] sm:h-[260px] bg-[#F0EFEA] border-b border-[rgba(18,18,18,0.08)] overflow-hidden relative">
                 <img
                   src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80"
                   alt="Generative Engine Optimization (GEO) Complete Guide"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                 />
-                <span className="absolute top-4 left-4 px-2.5 py-1 rounded-[6px] bg-[#D4FF00] text-[#121212] font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em]">
+                <span className="absolute top-3 left-3 sm:top-4 sm:left-4 px-2.5 py-1 rounded-[6px] bg-[#7C3AED] text-white font-mono text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.06em]">
                   FEATURED POST · 2.4K READS
                 </span>
               </div>
 
-              <div className="p-7 sm:p-8">
+              <div className="p-5 sm:p-8">
                 <div className="font-mono text-[11px] text-[#6F6F68] mb-2">
                   DR. SARAH CHEN · NOVEMBER 15, 2024 · 12 MIN READ
                 </div>
@@ -97,9 +97,9 @@ export default function InsightsBlog() {
             {articles.map((art, idx) => (
               <div
                 key={idx}
-                className="flex-1 bg-white rounded-[20px] border border-[rgba(18,18,18,0.12)] hover:border-[rgba(18,18,18,0.3)] transition-colors p-5 flex gap-4 items-center"
+                className="flex-1 bg-white rounded-[20px] border border-[rgba(18,18,18,0.12)] hover:border-[rgba(18,18,18,0.3)] transition-colors p-4 sm:p-5 flex gap-3.5 sm:gap-4 items-center"
               >
-                <div className="w-24 h-24 rounded-[12px] overflow-hidden border border-[rgba(18,18,18,0.08)] bg-[#F0EFEA] shrink-0">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-[12px] overflow-hidden border border-[rgba(18,18,18,0.08)] bg-[#F0EFEA] shrink-0">
                   <img
                     src={art.image}
                     alt={art.title}

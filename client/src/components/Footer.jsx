@@ -95,7 +95,7 @@ export default function Footer({ onNavigate }) {
           {/* Compact Subscribe Input */}
           <div className="w-full lg:w-auto lg:min-w-[290px]">
             {subscribed ? (
-              <div className="inline-flex items-center gap-2 text-[13px] text-[#D4FF00] font-medium">
+              <div className="inline-flex items-center gap-2 text-[13px] text-[#C4B5FD] font-medium">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Subscribed to Performance Pulse</span>
               </div>
@@ -107,13 +107,13 @@ export default function Footer({ onNavigate }) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email for growth insights"
-                  className="flex-1 min-w-0 h-10 px-4 rounded-full bg-[#161618] border border-[#2A2A2C] text-[13px] text-white placeholder-[#8A8A83] focus:outline-none focus:border-[#D4FF00]"
+                  className="flex-1 min-w-0 h-10 px-4 rounded-full bg-[#161618] border border-[#2A2A2C] text-[13px] text-white placeholder-[#8A8A83] focus:outline-none focus:border-[#C084FC]"
                 />
                 <button
                   type="submit"
                   disabled={loading}
                   aria-label="Subscribe"
-                  className="h-10 px-4 rounded-full bg-[#D4FF00] text-[#121212] font-sans text-[13px] font-semibold border-0 cursor-pointer hover:bg-[#E2FF4D] transition-colors inline-flex items-center gap-1 shrink-0"
+                  className="h-10 px-4 rounded-full bg-[#7C3AED] text-white font-sans text-[13px] font-semibold border-0 cursor-pointer hover:bg-[#6D28D9] transition-colors inline-flex items-center gap-1 shrink-0"
                 >
                   <span>{loading ? '...' : 'Subscribe'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -124,8 +124,8 @@ export default function Footer({ onNavigate }) {
         </div>
 
         {/* KudexaOS Signature Giant Oversized Faded Serif Watermark */}
-        <div className="h-[64px] sm:h-[108px] overflow-hidden text-left sm:text-center pt-2">
-          <div className="kx-footer-watermark text-[78px] sm:text-[148px] lg:text-[176px]">
+        <div className="h-[46px] sm:h-[108px] overflow-hidden text-left sm:text-center pt-1 sm:pt-2">
+          <div className="kx-footer-watermark text-[54px] sm:text-[148px] lg:text-[176px]">
             DigitoMedia
           </div>
         </div>

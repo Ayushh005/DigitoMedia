@@ -56,11 +56,10 @@ export default function AboutSection() {
                   key={idx}
                   type="button"
                   onClick={() => setActivePillar(idx)}
-                  className={`px-3 py-1.5 rounded-full font-sans text-[12.5px] font-medium transition-colors cursor-pointer border ${
-                    activePillar === idx
-                      ? 'bg-[#121212] text-white border-[#121212]'
-                      : 'bg-white text-[#3A3A36] border-[rgba(18,18,18,0.12)] hover:border-[rgba(18,18,18,0.3)]'
-                  }`}
+                  className={`px-3 py-1.5 rounded-full font-sans text-[12.5px] font-medium transition-colors cursor-pointer border ${activePillar === idx
+                    ? 'bg-[#121212] text-white border-[#121212]'
+                    : 'bg-white text-[#3A3A36] border-[rgba(18,18,18,0.12)] hover:border-[rgba(18,18,18,0.3)]'
+                    }`}
                 >
                   <span className="font-mono text-[11px] mr-1.5 opacity-75">{pil.num}</span>
                   {pil.title.split('&')[0].trim()}
@@ -73,7 +72,7 @@ export default function AboutSection() {
               <img
                 src="/assets/images/abt.jpg"
                 alt="DigitoMedia digital marketing team and strategic growth center"
-                className="w-full h-[340px] sm:h-[380px] object-cover"
+                className="w-full h-[210px] sm:h-[340px] lg:h-[380px] object-cover object-center"
                 onError={(e) => {
                   e.target.src = 'https://digitomedia.in/assets/images/abt.jpg';
                 }}
@@ -88,7 +87,7 @@ export default function AboutSection() {
                     {pillars[activePillar].title}
                   </div>
                 </div>
-                <div className="px-3 py-1.5 rounded-[8px] bg-[#121212] text-[#D4FF00] font-mono text-[16px] font-semibold shrink-0">
+                <div className="px-3 py-1.5 rounded-[8px] bg-[#7C3AED] text-white font-mono text-[16px] font-semibold shrink-0">
                   {pillars[activePillar].statValue}
                 </div>
               </div>
@@ -113,17 +112,15 @@ export default function AboutSection() {
                   key={idx}
                   onMouseEnter={() => setActivePillar(idx)}
                   onClick={() => setActivePillar(idx)}
-                  className={`py-4 border-b border-[rgba(18,18,18,0.08)] cursor-pointer transition-all duration-300 ${
-                    activePillar === idx ? 'pl-2' : 'hover:pl-1.5'
-                  }`}
+                  className={`py-4 border-b border-[rgba(18,18,18,0.08)] cursor-pointer transition-all duration-300 ${activePillar === idx ? 'pl-2' : 'hover:pl-1.5'
+                    }`}
                 >
                   <div className="flex items-baseline gap-3.5">
                     <span
-                      className={`font-mono text-[11.5px] shrink-0 px-1.5 py-0.5 rounded-[4px] ${
-                        activePillar === idx
-                          ? 'bg-[#D4FF00] text-[#121212] font-semibold'
-                          : 'text-[#6F6F68]'
-                      }`}
+                      className={`font-mono text-[11.5px] shrink-0 px-1.5 py-0.5 rounded-[4px] ${activePillar === idx
+                        ? 'bg-[#7C3AED] text-white font-semibold'
+                        : 'text-[#6F6F68]'
+                        }`}
                     >
                       {item.num}
                     </span>
@@ -152,36 +149,36 @@ export default function AboutSection() {
         </div>
 
         {/* Hairline 4-Metric Ribbon */}
-        <div className="mt-16 rounded-[20px] bg-white border border-[rgba(18,18,18,0.12)] grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[rgba(18,18,18,0.08)]">
-          <div className="p-6 sm:p-8 text-center">
-            <div className="font-serif text-[40px] sm:text-[48px] font-normal leading-none tracking-[-0.02em] text-[#121212]">
+        <div className="mt-12 sm:mt-16 rounded-[20px] bg-[rgba(18,18,18,0.08)] border border-[rgba(18,18,18,0.12)] overflow-hidden grid grid-cols-2 lg:grid-cols-4 gap-px">
+          <div className="p-5 sm:p-8 text-center bg-white">
+            <div className="font-serif text-[30px] sm:text-[48px] font-normal leading-none tracking-[-0.02em] text-[#121212]">
               500+
             </div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#66665F] mt-2">
+            <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.06em] text-[#66665F] mt-2">
               Campaigns Managed
             </div>
           </div>
-          <div className="p-6 sm:p-8 text-center">
-            <div className="font-serif text-[40px] sm:text-[48px] font-normal leading-none tracking-[-0.02em] text-[#121212]">
+          <div className="p-5 sm:p-8 text-center bg-white">
+            <div className="font-serif text-[30px] sm:text-[48px] font-normal leading-none tracking-[-0.02em] text-[#121212]">
               240%
             </div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#66665F] mt-2">
+            <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.06em] text-[#66665F] mt-2">
               Avg. Organic Growth
             </div>
           </div>
-          <div className="p-6 sm:p-8 text-center">
-            <div className="font-serif text-[40px] sm:text-[48px] font-normal leading-none tracking-[-0.02em] text-[#121212]">
+          <div className="p-5 sm:p-8 text-center bg-white">
+            <div className="font-serif text-[30px] sm:text-[48px] font-normal leading-none tracking-[-0.02em] text-[#121212]">
               4.8x
             </div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#66665F] mt-2">
+            <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.06em] text-[#66665F] mt-2">
               Average Paid ROAS
             </div>
           </div>
-          <div className="p-6 sm:p-8 text-center">
-            <div className="font-serif text-[40px] sm:text-[48px] font-normal leading-none tracking-[-0.02em] text-[#121212]">
+          <div className="p-5 sm:p-8 text-center bg-white">
+            <div className="font-serif text-[30px] sm:text-[48px] font-normal leading-none tracking-[-0.02em] text-[#121212]">
               &lt;0.5s
             </div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#66665F] mt-2">
+            <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.06em] text-[#66665F] mt-2">
               Core Web Vitals Speed
             </div>
           </div>
