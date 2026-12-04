@@ -1,29 +1,25 @@
 import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import { subscribeNewsletter } from '../../services/leadApi';
 
 export default function Footer({ onNavigate }) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleSubscribe = async (e) => {
     e.preventDefault();
     if (!email) return;
     setLoading(true);
+    setErrorMsg('');
 
     try {
-      const res = await fetch('/api/newsletter', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        setSubscribed(true);
-      }
-    } catch (err) {
+      await subscribeNewsletter(email);
       setSubscribed(true);
+    } catch (err) {
+      setErrorMsg(err.message || 'Could not subscribe. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -100,24 +96,34 @@ export default function Footer({ onNavigate }) {
                 <span>Subscribed to Performance Pulse</span>
               </div>
             ) : (
-              <form onSubmit={handleSubscribe} className="flex items-center gap-2">
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Email for growth insights"
-                  className="flex-1 min-w-0 h-10 px-4 rounded-full bg-[#161618] border border-[#2A2A2C] text-[13px] text-white placeholder-[#8A8A83] focus:outline-none focus:border-[#C084FC]"
-                />
-                <button
-                  type="submit"
-                  disabled={loading}
-                  aria-label="Subscribe"
-                  className="h-10 px-4 rounded-full bg-[#7C3AED] text-white font-sans text-[13px] font-semibold border-0 cursor-pointer hover:bg-[#6D28D9] transition-colors inline-flex items-center gap-1 shrink-0"
-                >
-                  <span>{loading ? '...' : 'Subscribe'}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+              <form onSubmit={handleSubscribe} className="flex flex-col gap-1.5">
+                <div className="flex items-center gap-2">
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (errorMsg) setErrorMsg('');
+                    }}
+                    placeholder="Email for growth insights"
+                    className="flex-1 min-w-0 h-10 px-4 rounded-full bg-[#161618] border border-[#2A2A2C] text-[13px] text-white placeholder-[#8A8A83] focus:outline-none focus:border-[#C084FC]"
+                  />
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    aria-label="Subscribe"
+                    className="h-10 px-4 rounded-full bg-[#7C3AED] text-white font-sans text-[13px] font-semibold border-0 cursor-pointer hover:bg-[#6D28D9] transition-colors inline-flex items-center gap-1 shrink-0"
+                  >
+                    <span>{loading ? '...' : 'Subscribe'}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                {errorMsg && (
+                  <span role="alert" className="text-[11.5px] text-[#FCA5A5] pl-2">
+                    {errorMsg}
+                  </span>
+                )}
               </form>
             )}
           </div>

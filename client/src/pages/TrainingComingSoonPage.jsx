@@ -1,8 +1,8 @@
 import React from 'react';
 import { ArrowRight, Clock, BookOpen, Briefcase, Sparkles } from 'lucide-react';
-import HeroBackdrop from './HeroBackdrop';
+import HeroBackdrop from '../components/ui/HeroBackdrop';
 
-export default function TrainingComingSoon({ onNavigate, onOpenContact }) {
+export default function TrainingComingSoonPage({ onNavigate, onOpenContact }) {
   const highlights = [
     {
       num: '01',

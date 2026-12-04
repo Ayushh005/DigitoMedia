@@ -1,8 +1,8 @@
 import React from 'react';
 import { ArrowRight, Check, X as XIcon } from 'lucide-react';
-import HeroBackdrop from './HeroBackdrop';
+import HeroBackdrop from '../components/ui/HeroBackdrop';
 
-export default function CategoryScreen({ screen, onNavigate, onOpenContact }) {
+export default function CategoryPage({ screen, onNavigate, onOpenContact }) {
   return (
     <div className="bg-[#F8F8F6] text-[#121212]">
       {/* Obsidian Black Editorial Hero */}

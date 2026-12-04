@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, Phone, Mail } from 'lucide-react';
-import HeroBackdrop from './HeroBackdrop';
+import HeroBackdrop from '../../ui/HeroBackdrop';
 
 export default function Hero({ onOpenAudit, onNavigate }) {
   const showcaseCards = [

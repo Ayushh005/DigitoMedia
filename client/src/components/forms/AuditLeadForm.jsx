@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, Phone, Mail, MapPin } from 'lucide-react';
+import { submitAuditLead } from '../../services/leadApi';
 
 export default function AuditLeadForm({ isModal = false }) {
   const [formData, setFormData] = useState({
@@ -18,9 +19,11 @@ export default function AuditLeadForm({ isModal = false }) {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [telemetryId, setTelemetryId] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
+    if (errorMsg) setErrorMsg('');
     setFormData((prev) => ({
       ...prev,
       [name]: type === 'checkbox' ? checked : value,
@@ -30,24 +33,14 @@ export default function AuditLeadForm({ isModal = false }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMsg('');
 
     try {
-      const res = await fetch('/api/audit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
-      const data = await res.json();
-
-      if (data.success) {
-        setSubmitted(true);
-        setTelemetryId(data.data?.telemetryId || 'AUD-924810');
-      } else {
-        alert(data.message || 'Error scheduling audit.');
-      }
-    } catch (err) {
+      const data = await submitAuditLead(formData);
       setSubmitted(true);
-      setTelemetryId('AUD-' + Math.floor(100000 + Math.random() * 900000));
+      setTelemetryId(data.data?.telemetryId || 'AUD-924810');
+    } catch (err) {
+      setErrorMsg(err.message || 'Unable to submit right now. Please try again or email hello@digitomedia.com.');
     } finally {
       setLoading(false);
     }
@@ -244,6 +237,12 @@ export default function AuditLeadForm({ isModal = false }) {
             />
             <span>Yes, I&apos;d like to receive AI marketing insights and growth tips</span>
           </label>
+
+          {errorMsg && (
+            <div role="alert" className="px-3.5 py-2.5 rounded-[10px] bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] font-sans text-[13px]">
+              {errorMsg}
+            </div>
+          )}
 
           <button
             type="submit"
