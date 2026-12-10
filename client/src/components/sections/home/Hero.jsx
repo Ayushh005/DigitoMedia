@@ -143,12 +143,12 @@ export default function Hero({ onOpenAudit, onNavigate }) {
               Affordable SEO &amp; PPC packages for startups &amp; enterprises
             </span>
             <span className="hidden sm:inline">·</span>
-            <a href="tel:+1234567890" className="inline-flex items-center gap-1 text-white font-medium text-decoration-none hover:underline">
-              <Phone className="w-3 h-3 text-[#F472B6]" /> +1 (234) 567-890
+            <a href="tel:+918320368785" className="inline-flex items-center gap-1 text-white font-medium text-decoration-none hover:underline">
+              <Phone className="w-3 h-3 text-[#F472B6]" /> +91 83203 68785
             </a>
             <span className="hidden sm:inline">·</span>
-            <a href="mailto:hello@digitomedia.com" className="inline-flex items-center gap-1 text-white font-medium text-decoration-none hover:underline">
-              <Mail className="w-3 h-3 text-[#60A5FA]" /> hello@digitomedia.com
+            <a href="mailto:digitomedia99@gmail.com" className="inline-flex items-center gap-1 text-white font-medium text-decoration-none hover:underline">
+              <Mail className="w-3 h-3 text-[#60A5FA]" /> digitomedia99@gmail.com
             </a>
           </div>
 

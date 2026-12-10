@@ -140,7 +140,7 @@ export default function Footer({ onNavigate }) {
         <div className="border-t border-[#222224] pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[12px] text-[#8A8A83]">
           <div>
             <b className="text-[#E6E6E0] font-medium">© {new Date().getFullYear()} DigitoMedia</b>
-            <span> · AI-Driven Digital Marketing Agency · +1 (234) 567-890 · hello@digitomedia.com</span>
+            <span> · AI-Driven Digital Marketing Agency · +91 83203 68785 · digitomedia99@gmail.com</span>
           </div>
           <div className="flex items-center gap-5">
             <a href="#" className="text-[#8A8A83] hover:text-white text-decoration-none transition-colors">

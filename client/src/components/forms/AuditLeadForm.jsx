@@ -40,7 +40,7 @@ export default function AuditLeadForm({ isModal = false }) {
       setSubmitted(true);
       setTelemetryId(data.data?.telemetryId || 'AUD-924810');
     } catch (err) {
-      setErrorMsg(err.message || 'Unable to submit right now. Please try again or email hello@digitomedia.com.');
+      setErrorMsg(err.message || 'Unable to submit right now. Please try again or email digitomedia99@gmail.com.');
     } finally {
       setLoading(false);
     }
@@ -132,7 +132,7 @@ export default function AuditLeadForm({ isModal = false }) {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="+1 (234) 567-890"
+                placeholder="+91 83203 68785"
                 className="w-full px-4 py-3 rounded-[12px] bg-[#F8F8F6] border border-[rgba(18,18,18,0.12)] text-[#121212] text-[14px] focus:bg-white focus:outline-none focus:border-[#121212] transition-colors"
               />
             </div>
@@ -319,18 +319,18 @@ export default function AuditLeadForm({ isModal = false }) {
             {/* Direct Contact Strip */}
             <div className="pt-4 border-t border-[rgba(18,18,18,0.08)] space-y-2.5 text-[14px] text-[#3A3A36]">
               <a
-                href="tel:+1234567890"
+                href="tel:+918320368785"
                 className="flex items-center gap-2.5 text-[#121212] font-medium text-decoration-none hover:underline"
               >
                 <Phone className="w-4 h-4 text-[#66665F]" />
-                <span>Call Now: +1 (234) 567-890</span>
+                <span>Call Now: +91 83203 68785</span>
               </a>
               <a
-                href="mailto:hello@digitomedia.com"
+                href="mailto:digitomedia99@gmail.com"
                 className="flex items-center gap-2.5 text-[#121212] font-medium text-decoration-none hover:underline"
               >
                 <Mail className="w-4 h-4 text-[#66665F]" />
-                <span>hello@digitomedia.com</span>
+                <span>digitomedia99@gmail.com</span>
               </a>
               <div className="flex items-center gap-2.5 text-[#66665F]">
                 <MapPin className="w-4 h-4" />
