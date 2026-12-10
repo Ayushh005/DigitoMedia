@@ -207,8 +207,16 @@ export default function Navbar({ onNavigate, currentPath, onOpenContact }) {
     );
   };
 
-  const linkClass =
-    "relative font-sans text-[13.5px] font-medium text-[#3A3A36] hover:text-[#121212] py-1.5 transition-colors text-decoration-none whitespace-nowrap after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[1px] after:bg-[#121212] after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-300";
+  const getNavLinkClass = (isActive) =>
+    `relative font-sans text-[13.5px] py-1.5 transition-colors text-decoration-none whitespace-nowrap ${
+      isActive
+        ? 'text-[#000000] font-bold'
+        : 'text-[#5A5A54] font-medium hover:text-[#121212]'
+    }`;
+
+  const isPackagesActive =
+    currentPath === '/' && typeof window !== 'undefined' && window.location.hash === '#calculator';
+  const isHomeActive = currentPath === '/' && !isPackagesActive;
 
   return (
     <header className="sticky top-0 z-50 border-b border-[rgba(18,18,18,0.07)] bg-[#F8F8F6]/85 backdrop-blur-md">
@@ -223,12 +231,13 @@ export default function Navbar({ onNavigate, currentPath, onOpenContact }) {
         </a>
 
         {/* Center Clean Navigation */}
-        <nav ref={navRef} className="hidden lg:flex items-center gap-4 xl:gap-6">
+        <nav ref={navRef} aria-label="Main navigation" className="hidden lg:flex items-center gap-4 xl:gap-6">
           {/* 0. Home */}
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className={`${linkClass} ${currentPath === '/' ? 'text-[#121212] font-semibold' : ''}`}
+            aria-current={isHomeActive ? 'page' : undefined}
+            className={getNavLinkClass(isHomeActive)}
           >
             Home
           </a>
@@ -241,16 +250,21 @@ export default function Navbar({ onNavigate, currentPath, onOpenContact }) {
           >
             <button
               type="button"
+              aria-expanded={openDropdown === 'dm'}
               onClick={() => setOpenDropdown(openDropdown === 'dm' ? null : 'dm')}
-              className={`inline-flex items-center gap-1 font-sans text-[13.5px] font-medium py-1.5 bg-transparent border-0 cursor-pointer transition-colors whitespace-nowrap ${openDropdown === 'dm' || isDmScreenActive
-                ? 'text-[#121212] font-semibold'
-                : 'text-[#3A3A36] hover:text-[#121212]'
-                }`}
+              className={`inline-flex items-center gap-1 font-sans text-[13.5px] py-1.5 bg-transparent border-0 cursor-pointer transition-colors whitespace-nowrap ${
+                isDmScreenActive
+                  ? 'text-[#000000] font-bold'
+                  : openDropdown === 'dm'
+                    ? 'text-[#121212] font-semibold'
+                    : 'text-[#5A5A54] font-medium hover:text-[#121212]'
+              }`}
             >
               <span>Digital Marketing</span>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-[#66665F] transition-transform duration-200 ${openDropdown === 'dm' ? 'rotate-180 text-[#121212]' : ''
-                  }`}
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  isDmScreenActive ? 'text-[#000000]' : 'text-[#66665F]'
+                } ${openDropdown === 'dm' ? 'rotate-180 text-[#121212]' : ''}`}
               />
             </button>
 
@@ -262,7 +276,8 @@ export default function Navbar({ onNavigate, currentPath, onOpenContact }) {
           <a
             href="/design-development"
             onClick={(e) => handleLinkClick(e, '/design-development')}
-            className={`${linkClass} ${currentPath === '/design-development' ? 'text-[#121212] font-semibold' : ''}`}
+            aria-current={currentPath === '/design-development' ? 'page' : undefined}
+            className={getNavLinkClass(currentPath === '/design-development')}
           >
             Design &amp; Development
           </a>
@@ -275,16 +290,21 @@ export default function Navbar({ onNavigate, currentPath, onOpenContact }) {
           >
             <button
               type="button"
+              aria-expanded={openDropdown === 'wl'}
               onClick={() => setOpenDropdown(openDropdown === 'wl' ? null : 'wl')}
-              className={`inline-flex items-center gap-1 font-sans text-[13.5px] font-medium py-1.5 bg-transparent border-0 cursor-pointer transition-colors whitespace-nowrap ${openDropdown === 'wl' || isWlScreenActive
-                ? 'text-[#121212] font-semibold'
-                : 'text-[#3A3A36] hover:text-[#121212]'
-                }`}
+              className={`inline-flex items-center gap-1 font-sans text-[13.5px] py-1.5 bg-transparent border-0 cursor-pointer transition-colors whitespace-nowrap ${
+                isWlScreenActive
+                  ? 'text-[#000000] font-bold'
+                  : openDropdown === 'wl'
+                    ? 'text-[#121212] font-semibold'
+                    : 'text-[#5A5A54] font-medium hover:text-[#121212]'
+              }`}
             >
               <span>White Label</span>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-[#66665F] transition-transform duration-200 ${openDropdown === 'wl' ? 'rotate-180 text-[#121212]' : ''
-                  }`}
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  isWlScreenActive ? 'text-[#000000]' : 'text-[#66665F]'
+                } ${openDropdown === 'wl' ? 'rotate-180 text-[#121212]' : ''}`}
               />
             </button>
 
@@ -296,7 +316,7 @@ export default function Navbar({ onNavigate, currentPath, onOpenContact }) {
           <a
             href="/#calculator"
             onClick={(e) => handleLinkClick(e, '/#calculator')}
-            className={linkClass}
+            className={getNavLinkClass(isPackagesActive)}
           >
             Packages
           </a>
@@ -305,7 +325,8 @@ export default function Navbar({ onNavigate, currentPath, onOpenContact }) {
           <a
             href="/training-internship"
             onClick={(e) => handleLinkClick(e, '/training-internship')}
-            className={`${linkClass} ${currentPath === '/training-internship' ? 'text-[#121212] font-semibold' : ''}`}
+            aria-current={currentPath === '/training-internship' ? 'page' : undefined}
+            className={getNavLinkClass(currentPath === '/training-internship')}
           >
             Training &amp; Internship
           </a>

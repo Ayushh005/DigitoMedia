@@ -79,33 +79,53 @@ export default function Hero({ onOpenAudit, onNavigate }) {
           </a>
 
           {/* Editorial Serif Headline with Bright Luminous Gradient Shimmer */}
-          <h1 className="font-serif font-normal text-[clamp(32px,6vw,78px)] leading-[1.06] sm:leading-[1.03] tracking-[-0.025em] text-white mt-5 mb-0 max-w-[14.5em]">
-            Digital Marketing Focused on{' '}
-            <em className="kx-hero-shine-dark not-italic inline-block">Measurable Growth</em>
+          <h1 className="font-serif font-normal text-[clamp(32px,5.6vw,74px)] leading-[1.06] sm:leading-[1.03] tracking-[-0.025em] text-white mt-5 mb-0 max-w-[15.5em]">
+            Where Businesses Grow and{' '}
+            <em className="kx-hero-shine-dark not-italic inline-block">Digital Skills Begin.</em>
           </h1>
 
-          {/* 3-Step Horizontal Pill Chain */}
-          <div className="flex items-center justify-center flex-wrap gap-2.5 sm:gap-3.5 mt-6">
-            <span className="inline-flex items-center gap-2 font-sans text-[14px] sm:text-[15px] font-medium text-[#D2D2CB]">
-              <i className="not-italic font-mono text-[12px] text-[#A8A8A0]">01</i>
-              <span>SEO &amp; AI Search</span>
-            </span>
-            <span className="w-4 sm:w-9 h-[1px] bg-white/20" aria-hidden="true" />
-            <span className="inline-flex items-center gap-2 font-sans text-[14px] sm:text-[15px] font-medium text-[#D2D2CB]">
-              <i className="not-italic font-mono text-[12px] text-[#A8A8A0]">02</i>
-              <span>Ads &amp; Web Design</span>
-            </span>
-            <span className="w-4 sm:w-9 h-[1px] bg-white/20" aria-hidden="true" />
-            <span className="inline-flex items-center gap-2 font-sans text-[14px] sm:text-[15px] font-medium text-white">
-              <i className="not-italic font-mono text-[12px] bg-[#7C3AED] text-white px-1.5 py-0.5 rounded-[4px] font-semibold">
-                03
-              </i>
-              <span>Real Business Leads</span>
-            </span>
+          {/* Dual Positioning Cards: For Businesses + For Learners */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-7 max-w-[820px] w-full text-left">
+            <a
+              href="#services"
+              className="group p-4 sm:p-5 rounded-[16px] bg-white/[0.05] hover:bg-white/[0.08] border border-white/15 hover:border-white/30 transition-all text-decoration-none"
+            >
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#C4B5FD]">
+                  For Businesses
+                </span>
+                <ArrowRight className="w-3.5 h-3.5 text-white/60 group-hover:translate-x-0.5 transition-transform" />
+              </div>
+              <p className="font-sans text-[14px] sm:text-[14.5px] leading-[1.5] text-[#D2D2CB] m-0">
+                Digital solutions to strengthen your online presence and grow your brand.
+              </p>
+            </a>
+
+            <a
+              href="/training-internship"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('/training-internship');
+                }
+              }}
+              className="group p-4 sm:p-5 rounded-[16px] bg-white/[0.05] hover:bg-white/[0.08] border border-white/15 hover:border-white/30 transition-all text-decoration-none"
+            >
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#F472B6]">
+                  For Learners
+                </span>
+                <ArrowRight className="w-3.5 h-3.5 text-white/60 group-hover:translate-x-0.5 transition-transform" />
+              </div>
+              <p className="font-sans text-[14px] sm:text-[14.5px] leading-[1.5] text-[#D2D2CB] m-0">
+                Practical digital marketing education to develop skills and explore opportunities.
+              </p>
+            </a>
           </div>
 
-          {/* Subheadline with Inline Platform Marks */}
-          <p className="max-w-[780px] mt-5 mb-0 font-sans text-[16px] sm:text-[18px] leading-[1.6] text-[#B8B8B0]">
+          {/* Subheadline with One Brand. Two Growth Opportunities + Platform Marks */}
+          <p className="max-w-[820px] mt-6 mb-0 font-sans text-[15.5px] sm:text-[17.5px] leading-[1.6] text-[#B8B8B0]">
+            <b className="text-white font-semibold">One Brand. Two Growth Opportunities.</b>{' '}
             DigitoMedia helps startups and growing businesses rank higher on{' '}
             <span className="inline-flex items-center gap-1 align-middle mx-1">
               <span title="Google Search & Ads" className="w-[22px] h-[22px] rounded-[6px] bg-white inline-grid place-items-center text-[11px] font-bold text-[#4285F4]">G</span>
