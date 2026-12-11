@@ -16,9 +16,9 @@ export default function ContactLeadModal({ isOpen, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="Close form modal"
-          className="absolute right-4 top-4 z-10 w-9 h-9 rounded-full bg-[#F8F8F6] border border-[rgba(18,18,18,0.12)] text-[#121212] grid place-items-center cursor-pointer hover:border-[#121212] transition-colors"
+          className="absolute right-4 top-4 z-10 p-1.5 bg-transparent border-0 text-white/80 hover:text-white cursor-pointer transition-colors"
         >
-          <X className="w-4 h-4" />
+          <X className="w-5 h-5" />
         </button>
         <AuditLeadForm isModal />
       </div>

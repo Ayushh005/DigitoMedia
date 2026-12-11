@@ -30,13 +30,56 @@ function saveFallback(type, data) {
   }
 }
 
+// POST /api/training-waitlist - Register student/internship waitlist lead
+router.post('/training-waitlist', async (req, res) => {
+  try {
+    const { firstName, lastName, email, phone, currentStatus, track, mode, goals } = req.body;
+
+    if (!email || !firstName) {
+      return res.status(400).json({ success: false, message: 'First name and email are required.' });
+    }
+
+    const leadData = {
+      type: 'training-waitlist',
+      firstName,
+      lastName: lastName || '',
+      email,
+      phone: phone || '',
+      companyName: currentStatus || 'student',
+      websiteUrl: 'academy-waitlist',
+      service: track || 'full-program',
+      budget: mode || 'online-live',
+      objectives: goals || '',
+      newsletterOptIn: false,
+    };
+
+    if (Lead && Lead.db && Lead.db.readyState === 1) {
+      const newLead = new Lead(leadData);
+      await newLead.save();
+    } else {
+      saveFallback('lead', leadData);
+    }
+
+    return res.status(201).json({
+      success: true,
+      message: 'Registered for early access waitlist',
+      data: {
+        telemetryId: `ACAD-${Math.floor(1000 + Math.random() * 9000)}`,
+      },
+    });
+  } catch (err) {
+    console.error('Training waitlist error:', err);
+    return res.status(500).json({ success: false, message: 'Server error while saving waitlist registration.' });
+  }
+});
+
 // POST /api/audit - Register audit lead
 router.post('/audit', async (req, res) => {
   try {
     const { firstName, lastName, email, phone, companyName, websiteUrl, service, budget, objectives, newsletterOptIn } = req.body;
 
-    if (!email || !websiteUrl) {
-      return res.status(400).json({ success: false, message: 'Email and Website URL are required.' });
+    if (!email) {
+      return res.status(400).json({ success: false, message: 'Email is required.' });
     }
 
     const leadData = {

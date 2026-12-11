@@ -378,11 +378,15 @@
   }
   .kx-btn,
   .kx-btn-white {
-    padding: 0 5px 0 18px;
+    position: relative;
+    padding: 0 48px;
     gap: 10px;
+    justify-content: center;
   }
   .kx-btn .kx-ar,
   .kx-btn-white .kx-ar {
+    position: absolute;
+    right: 5px;
     width: 36px;
     height: 36px;
   }

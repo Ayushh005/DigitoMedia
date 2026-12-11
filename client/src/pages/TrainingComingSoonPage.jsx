@@ -1,8 +1,10 @@
-import React from 'react';
-import { ArrowRight, Clock, BookOpen, Briefcase, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight, Clock, BookOpen, Briefcase, Sparkles, X } from 'lucide-react';
 import HeroBackdrop from '../components/ui/HeroBackdrop';
+import TrainingWaitlistForm from '../components/forms/TrainingWaitlistForm';
 
-export default function TrainingComingSoonPage({ onNavigate, onOpenContact }) {
+export default function TrainingComingSoonPage({ onNavigate }) {
+  const [isWaitlistOpen, setIsWaitlistOpen] = useState(false);
   const highlights = [
     {
       num: '01',
@@ -47,7 +49,7 @@ export default function TrainingComingSoonPage({ onNavigate, onOpenContact }) {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8 w-full sm:w-auto">
             <button
               type="button"
-              onClick={onOpenContact}
+              onClick={() => setIsWaitlistOpen(true)}
               className="kx-btn-white w-full sm:w-auto justify-between sm:justify-center"
             >
               <span>Join Early Access Waitlist</span>
@@ -117,6 +119,28 @@ export default function TrainingComingSoonPage({ onNavigate, onOpenContact }) {
           </div>
         </div>
       </section>
+
+      {isWaitlistOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto"
+          onClick={() => setIsWaitlistOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-[600px] my-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setIsWaitlistOpen(false)}
+              aria-label="Close waitlist form"
+              className="absolute top-4 right-4 z-10 p-1.5 bg-transparent border-0 text-white/80 hover:text-white cursor-pointer transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <TrainingWaitlistForm onClose={() => setIsWaitlistOpen(false)} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

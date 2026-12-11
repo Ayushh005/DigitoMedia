@@ -27,3 +27,10 @@ export function submitAuditLead(formData) {
 export function subscribeNewsletter(email) {
   return postJson('/newsletter', { email });
 }
+
+/**
+ * Registers a student or learner for the Training & Internship early access waitlist.
+ */
+export function submitTrainingWaitlist(formData) {
+  return postJson('/training-waitlist', formData);
+}

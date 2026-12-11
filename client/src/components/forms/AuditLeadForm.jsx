@@ -47,9 +47,9 @@ export default function AuditLeadForm({ isModal = false }) {
   };
 
   const formCard = (
-    <div className={`${isModal ? '' : 'lg:col-span-7'} bg-white rounded-[24px] border border-[rgba(18,18,18,0.12)] p-5 sm:p-10`}>
+    <div className={`${isModal ? '' : 'lg:col-span-7'} bg-white rounded-[24px] border border-[rgba(18,18,18,0.12)] shadow-[0_24px_60px_rgba(18,18,18,0.12)] overflow-hidden`}>
       {submitted ? (
-        <div className="text-center py-12 space-y-4">
+        <div className="text-center py-12 px-5 sm:px-10 space-y-4">
           <div className="w-14 h-14 rounded-full bg-[#7C3AED] text-white grid place-items-center mx-auto">
             <CheckCircle2 className="w-7 h-7" />
           </div>
@@ -72,10 +72,20 @@ export default function AuditLeadForm({ isModal = false }) {
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6F68] pb-3 border-b border-[rgba(18,18,18,0.08)]">
-            TELL US ABOUT YOUR WEBSITE &amp; GOALS
+        <>
+          <div className="bg-[#0E0E0F] text-white px-6 sm:px-10 py-6 border-b border-white/10">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.08] border border-white/15 font-mono text-[10px] uppercase tracking-[0.08em] text-[#C4B5FD] mb-2.5">
+              FREE GROWTH CONSULTATION
+            </span>
+            <h3 className="font-serif font-normal text-[24px] sm:text-[28px] leading-[1.15] tracking-[-0.02em] text-white m-0">
+              Tell Us About Your Website &amp; Goals
+            </h3>
+            <p className="font-sans text-[13.5px] text-[#B8B8B0] mt-1.5 mb-0">
+              Get a tailored SEO, paid media, and conversion roadmap within 4 hours.
+            </p>
           </div>
+
+          <form onSubmit={handleSubmit} className="p-5 sm:p-10 space-y-4">
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -141,11 +151,10 @@ export default function AuditLeadForm({ isModal = false }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block font-sans text-[13px] font-medium text-[#121212] mb-1.5">
-                Website URL *
+                Website URL
               </label>
               <input
                 type="url"
-                required
                 name="websiteUrl"
                 value={formData.websiteUrl}
                 onChange={handleChange}
@@ -247,18 +256,16 @@ export default function AuditLeadForm({ isModal = false }) {
           <button
             type="submit"
             disabled={loading}
-            className="kx-btn w-full justify-between mt-2 disabled:opacity-50"
+            className="kx-btn w-full flex items-center justify-center mt-2 disabled:opacity-50"
           >
-            <span>{loading ? 'Registering Audit...' : 'Get My Free AI Marketing Audit'}</span>
-            <span className="kx-ar" aria-hidden="true">
-              <ArrowRight className="w-4 h-4" />
-            </span>
+            <span>{loading ? 'Submitting...' : 'Submit'}</span>
           </button>
 
           <p className="font-sans text-[12px] text-[#6F6F68] text-center m-0 pt-1">
             Your information is 100% secure. We don&apos;t share your data with third parties.
           </p>
         </form>
+        </>
       )}
     </div>
   );
